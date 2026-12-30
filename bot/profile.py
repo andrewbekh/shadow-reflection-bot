@@ -63,7 +63,7 @@ def place_name(place: Place) -> str:
 
 def where(chart: Chart, point: str) -> str:
     text = f"{POINTS[point]} {IN_SIGN[chart.sign(point)]}"
-    return f"{text}, {chart.houses[point]} дім" if point in chart.houses else text
+    return f"{text} ({chart.houses[point]} дім)" if point in chart.houses else text
 
 
 def reason_points(reasons: tuple[Reason, ...], limit: int = 3) -> list[str]:
@@ -126,20 +126,20 @@ def ready_profile(chart: Chart, places: list[Place]) -> list[str]:
     many = len(key.archetypes) > 1
     first = f"Твоя карта натякає на {'архетипи' if many else 'архетип'} «{place_name(key)}». "
     first += " ".join(data[a]["light"] for a in key.archetypes)
-    first += " На це вказують " + "; ".join(where(chart, p) for p in reason_points(key.reasons))
+    first += " На це вказують " + ", ".join(where(chart, p) for p in reason_points(key.reasons))
     first += ". Перевір, що з цього відгукується."
 
     voices = [f"{data[a]['name']} {data[a]['voice']}" for p in others for a in p.archetypes]
-    second = f"Поруч чути ще {'два' if len(voices) == 2 else 'кілька'} голоси. "
+    second = f"Поруч чути ще {'два голоси' if len(voices) == 2 else 'кілька голосів'}. "
     second += ". ".join(voices) + "."
     second += " Подумай, коли вони допомагають ключовому архетипу, а коли сперечаються з ним."
 
     third = " ".join(data[a]["shadow"] for a in key.archetypes)
     mars, lilith = chart.sign("mars"), chart.sign("lilith")
     signs = _shadow_signs()
-    third += f" {where(chart, 'mars')}, може підказувати, що {signs['mars'][mars]}."
+    third += f" {where(chart, 'mars')} може підказувати, що {signs['mars'][mars]}."
     third += (
-        f" {where(chart, 'lilith')}, додає можливе приховане бажання: {signs['lilith'][lilith]}."
+        f" {where(chart, 'lilith')} додає можливе приховане бажання: {signs['lilith'][lilith]}."
     )
     return [first, second, third]
 

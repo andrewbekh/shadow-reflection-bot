@@ -29,6 +29,6 @@ def load_config() -> Config:
         anthropic_key=os.getenv("ANTHROPIC_API_KEY", "").strip() or None,
         model=os.getenv("ANTHROPIC_MODEL", "").strip() or "claude-sonnet-5-6",
         ai_monthly_limit=int(os.getenv("AI_MONTHLY_LIMIT", "").strip() or 500),
-        data_dir=Path(os.getenv("DATA_DIR", "").strip() or "data"),
+        data_dir=Path(os.getenv("DATA_DIR", "").strip() or "var"),
         data_key=os.getenv("DATA_KEY", "").strip() or None,
     )

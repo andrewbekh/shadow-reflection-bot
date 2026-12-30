@@ -1,6 +1,5 @@
 .env
-data/
-!bot/data/
+/var/
 __pycache__/
 *.egg-info/
 .venv/
