@@ -20,7 +20,7 @@ form{display:grid;gap:20px}form>button{justify-self:start}
 .hero img:nth-of-type(2){position:absolute;width:34%;right:-7%;bottom:-9%}
 .hero img:nth-of-type(3){position:absolute;width:30%;left:-6%;top:14%}
 
-.essence{gap:22px}.essence p:not(.small){font-size:clamp(17px,1.5vw,20px)}
+.essence{gap:22px}.essence dl{gap:16px}.essence p:not(.small),.essence dd{font-size:clamp(17px,1.5vw,20px)}
 .other{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:clamp(18px,3vw,40px);align-items:center}
 .other img{display:block;width:100%;height:auto}
 

@@ -153,7 +153,7 @@ function describe(chart, places, data) {
     written: written.map(a => {
       const own = data.figures.archetypes[a];
       return {
-        name: data.texts[a].name, origin: own.origin, essence: own.essence, evidence: Shadow.evidence(chart, places[0], a, data),
+        name: data.texts[a].name, origin: own.origin, lead: own.lead, points: own.points, evidence: Shadow.evidence(chart, places[0], a, data),
         figures: Object.entries(data.figures.figures).map(([key, figure]) => ({ key, ...figure, ...own[key], factors: factors[key] })),
       };
     }),
@@ -213,7 +213,7 @@ const rows = list => list.map(f => el("div", {}, el("dt", { textContent: f.point
 /** Ключовий архетип: ілюстрація й опис поруч. */
 function keyTiles(archetype) {
   const t = archetype.tarot, fresh = result.written.find(w => w.name === archetype.name);
-  const text = fresh ? [...fresh.essence.map(x => p(x)), p(fresh.origin, "small")] : [p(result.profile[0]), p(result.profile[2])];
+  const text = fresh ? [p(fresh.lead), el("dl", {}, ...fresh.points.map(x => el("div", {}, el("dt", { textContent: x.title }), el("dd", { textContent: x.text })))), p(fresh.origin, "small")] : [p(result.profile[0]), p(result.profile[2])];
   return el("div", { className: "two" },
     el("div", { className: "tile soft peach picture" }, image(t), el("span", { className: "chip dark", textContent: "Таро: " + t.card_uk })),
     el("div", { className: "tile soft stack essence" }, el("h2", { textContent: archetype.name }), ...text));
@@ -251,8 +251,8 @@ function showResult() {
   $("figures").replaceChildren(...result.written.flatMap(w => [
     ...(result.written.length > 1 ? [el("h2", { textContent: w.name })] : []), el("div", { className: "figures" }, ...w.figures.map(figureTile))]));
   $("chart").querySelector("dl").replaceChildren(...result.written.flatMap(w => rows(w.evidence)));
-  $("lead").textContent = "Чотири питання в кожній сфері ведуть від конкретної ситуації до маленького кроку."
-    + (result.start ? ` Почни зі сфери «${result.start.sphere}»: на неї у твоїй карті вказує ${result.start.planet}.` : " Почни з тієї сфери, яка зараз важливіша.");
+  $("lead").textContent = "У кожній темі чотири питання: від ситуації з життя до маленького кроку."
+    + (result.start ? ` Раджу почати з теми «${result.start.sphere}»: на неї у твоїй карті вказує ${result.start.planet}.` : " Почни з теми, яка зараз важливіша.");
   $("note").textContent = "";
   if (!result.spheres.some(s => s.key === state.tab)) state.tab = result.spheres[0].key;
   showTabs();

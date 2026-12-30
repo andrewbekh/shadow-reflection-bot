@@ -85,6 +85,7 @@ def test_figures_are_complete():
     """Кожен написаний архетип має чотири фігури й пояснення для всіх своїх показників."""
     data = json.loads((ROOT / "bot" / "data" / "figures.json").read_text("utf-8"))
     for name, own in data["archetypes"].items():
+        assert own["lead"] and len(own["points"]) == 5, name
         for figure in data["figures"]:
             assert own[figure]["text"] and len(own[figure]["questions"]) == 2, (name, figure)
         rule = load_rule()["archetypes"][name]
