@@ -214,7 +214,7 @@ function showForm() {
 
 const names = list => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " і " + list.at(-1);
 
-const image = t => el("img", { src: "tarot/" + t.image, alt: t.alt, width: t.width, height: t.height });
+const image = t => el("img", { className: "card", src: "tarot/" + t.image, alt: t.alt, width: t.width, height: t.height });
 const p = (textContent, className = "") => el("p", { textContent, className });
 const rows = list => list.map(f => el("div", {}, el("dt", { textContent: f.point.replace(" (", ", ").replace(")", "") + (f.ours ? " *" : "") }), el("dd", { textContent: f.text })));
 
@@ -223,7 +223,7 @@ function keyTiles(archetype) {
   const t = archetype.tarot, own = result.written.find(w => w.name === archetype.name);
   const text = [p(own.lead), el("dl", {}, ...own.points.map(x => el("div", {}, el("dt", { textContent: x.title }), el("dd", { textContent: x.text })))), p(own.origin, "small")];
   return el("div", { className: "two" },
-    el("div", { className: "tile soft peach picture" }, image(t), el("span", { className: "chip dark", textContent: "Таро: " + t.card_uk })),
+    el("div", { className: "tile soft peach picture" }, el("span", { className: "chip dark", textContent: "Таро: " + t.card_uk }), el("span", { className: "lift" }, image(t))),
     el("div", { className: "tile soft stack essence" }, el("h2", { textContent: archetype.name }), ...text));
 }
 

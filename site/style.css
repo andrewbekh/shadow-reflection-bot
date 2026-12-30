@@ -14,11 +14,13 @@ form{display:grid;gap:20px}form>button{justify-self:start}
 .bar{justify-content:space-between}
 
 .picture{display:grid;place-items:center;align-content:center;gap:28px;min-height:420px}
-.picture img{display:block;width:min(300px,68%);height:auto;box-shadow:0 30px 60px rgb(30 26 34/.35)}
-.picture .chip{position:absolute;left:24px;top:24px}
+/* Скани трохи нахилені й мають білі кутики: обрізаємо край карти. */
+.card{display:block;clip-path:inset(1.2% 2.6% 1.2% 2.6% round 4.5%/2.6%)}
+.picture .lift{display:block;width:min(300px,68%);filter:drop-shadow(0 24px 30px rgb(30 26 34/.35))}
+.picture .lift img{width:100%;height:auto}
 .hero{position:relative;overflow:clip}
-.hero img:nth-of-type(2){position:absolute;width:34%;right:-7%;bottom:-9%}
-.hero img:nth-of-type(3){position:absolute;width:30%;left:-6%;top:14%}
+.hero .lift:nth-of-type(2){position:absolute;width:34%;right:-7%;bottom:-9%}
+.hero .lift:nth-of-type(3){position:absolute;width:30%;left:-6%;top:14%}
 
 .essence{gap:22px}.essence dl{gap:16px}.essence p:not(.small),.essence dd{font-size:clamp(17px,1.5vw,20px)}
 .other{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:clamp(18px,3vw,40px);align-items:center}
