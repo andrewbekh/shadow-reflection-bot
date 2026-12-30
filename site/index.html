@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Питання до твоєї тіні</title>
+<meta name="claude:search" content="Сторінка для саморефлексії: людина вводить дату, час і місце народження й бачить ключовий архетип Юнга, два додаткові, карти Таро Вейта–Сміт, короткий профіль і тінь. Далі питання за чотирма сферами життя з полями для відповідей і скачуванням. Яскравий вигляд із жовтим сонцем і довгою тінню. Shadow work, 12 архетипів, натальна карта, коучингові питання.">
 <meta name="viewport" content="width=device-width">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -48,7 +49,7 @@
       <button class="main" id="go">Показати мій архетип</button>
       <button type="button" class="link" id="sample">Заповнити вигаданим прикладом</button>
     </form>
-    <p class="small">Для дорослих, від 18 років. Астрологія тут є мовою для роздумів, а не науковим чи медичним висновком. Усе рахується на цьому комп'ютері й нікуди не надсилається.</p>
+    <p class="small">Для дорослих, від 18 років. Астрологія тут є мовою для роздумів, а не науковим чи медичним висновком. Усе рахується у твоєму браузері: дані народження й відповіді нікуди не надсилаються.</p>
   </section>
 </main>
 
@@ -68,6 +69,7 @@
       <div class="actions">
         <button type="button" class="main" id="pdf">Скачати питання (PDF)</button>
         <button type="button" class="second" id="save">Скачати мої відповіді</button>
+        <button type="button" class="second" id="copy" hidden>Скопіювати питання й відповіді</button>
       </div>
       <p id="note" role="status"></p>
       <div id="tabs" role="tablist" aria-label="Сфери життя"></div>
@@ -82,7 +84,7 @@
       </aside>
       <div>
         <p>Карти: Таро Вейта–Сміт, 1909, малюнки Памели Колман Сміт, суспільне надбання.</p>
-        <p>Відповіді зберігаються лише в цьому браузері. Їх побачить кожен, хто користується ним на цьому комп'ютері.</p>
+        <p>Відповіді зберігаються лише в цьому браузері. Їх побачить кожен, хто користується ним на цьому пристрої.</p>
         <button type="button" class="second" id="wipe">Стерти дані й відповіді</button>
         <span id="sure" hidden>Скасувати це не можна. <button type="button" class="second" id="yes">Так, стерти</button> <button type="button" class="link" id="no">Залишити</button></span>
       </div>
@@ -90,6 +92,9 @@
   </footer>
 </main>
 <noscript>Для роботи сайту потрібен JavaScript.</noscript>
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="core.js"></script>
+<script src="cities.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

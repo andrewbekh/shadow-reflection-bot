@@ -16,3 +16,8 @@ _CRISIS = re.compile(
 
 def looks_like_crisis(text: str) -> bool:
     return bool(_CRISIS.search(text))
+
+
+def crisis_pattern() -> str:
+    """Той самий вираз для сайту."""
+    return _CRISIS.pattern
