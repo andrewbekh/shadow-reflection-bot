@@ -39,12 +39,12 @@ footer{padding:28px 0 12px}
 <header class="hero">
 <h1 class="sunset">Чи збігається твій архетип із натальною картою?</h1>
 <p>Пройди тест, впиши бали й дані народження і порівняй два результати.</p>
-<a class="go" href="https://psytests.org/typo/heropm.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
+<a class="go" href="https://psytests.org/typo/hero.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
 </header>
 
 <div class="two">
 <section class="tile soft mid"><ol class="steps">
-<li><span class="pixel">1</span><span>Пройди тест на psytests.org. Він безкоштовний, без реєстрації, російською мовою. Наприкінці буде список із 12 архетипів і балів.</span></li>
+<li><span class="pixel">1</span><span>Пройди «Тест на 12 архетипов» на psytests.org. Він безкоштовний, без реєстрації, російською мовою. Наприкінці буде список із 12 архетипів і балів.</span></li>
 <li><span class="pixel">2</span><span>Повернися сюди, впиши бали й дані народження.</span></li>
 <li><span class="pixel">3</span><span>Подивися, який архетип виходить за картою, і надішли результат людині, яка дала тобі це посилання.</span></li>
 </ol></section>
@@ -55,6 +55,7 @@ footer{padding:28px 0 12px}
 <section class="tile stack">
 <h2>Бали з тесту</h2>
 <p class="small">Порядок такий самий, як у результаті тесту. Кожне число від 6 до 30.</p>
+<p class="notice"><span>Потрібні бали саме з <a href="https://psytests.org/typo/hero.html" target="_blank" rel="noopener noreferrer">«Тест на 12 архетипов»</a>. Бали з «Определитель архетипа Пирсон-Марр» не підходять: це інший тест. Якщо в тебе є лише вони, пройди потрібний тест.</span></p>
 <div id="scores"></div>
 </section>
 
@@ -228,7 +229,7 @@ function draw(a, scores, keys, off) {
     "За картою: " + names(keys).join(" або ") + "; додаткові: " + names(extra).join(", "),
     "За тестом: " + names(leaders(a.scores)).join(", "),
     "",
-    `[arch1;try=${tries};time=${a.sure};rule=${Calc.rule};key=${keys.join(",")};extra=${extra.join(",")};off=${off.join(",")};chart=${pairs(scores, (n) => n.toFixed(2))};test=${pairs(a.scores, String)}]`].join("\n");
+    `[arch1;form=hero;try=${tries};time=${a.sure};rule=${Calc.rule};key=${keys.join(",")};extra=${extra.join(",")};off=${off.join(",")};chart=${pairs(scores, (n) => n.toFixed(2))};test=${pairs(a.scores, String)}]`].join("\n");
   $("copied").textContent = "";
 }
 

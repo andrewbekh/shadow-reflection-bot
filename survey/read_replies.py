@@ -45,6 +45,7 @@ def read(text: str) -> list[dict]:
             "test_result": {k.capitalize(): v for k, v in test.items()},
             "time_certainty": fields["time"],
             "key_if_time_is_off": _names(fields["off"]),
+            "test": fields.get("form", "unknown"),
             "attempts": int(fields["try"]),
             "bot_rule": fields["rule"],
         }
