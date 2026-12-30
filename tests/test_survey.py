@@ -35,3 +35,11 @@ def test_reads_every_reply_once_even_with_broken_lines():
 def test_rejects_a_damaged_reply(change):
     with pytest.raises(ValueError):
         read(reply(**change))
+
+
+def test_second_rule_is_optional():
+    chart = ",".join(f"{k}:{-i / 10:.2f}" for i, k in enumerate(KEYS))
+    old, new = read(reply() + reply(rule2="v", key2="innocent", off2="orphan", chart2=chart))
+    assert "v2" not in old
+    assert new["v2"]["key"] == ["Innocent"] == list(new["v2"]["ranking"])[:1]
+    assert new["v2"]["key_if_time_is_off"] == ["Orphan"] and new["key"] == "Jester"

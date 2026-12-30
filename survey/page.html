@@ -89,7 +89,7 @@ footer{padding:28px 0 12px}
 <section class="tile stack"><h2>Твій тест</h2><ol class="bars" id="bars"></ol></section>
 <section class="tile soft stack">
 <h2>Надішли результат</h2>
-<p>Скопіюй текст і встав його в повідомлення людині, яка дала тобі посилання. Дати, часу й міста народження в ньому немає.</p>
+<p>Скопіюй текст і встав його в повідомлення людині, яка дала тобі посилання. Дати, часу й міста народження в ньому немає. Є бали за картою за двома варіантами правила: на сторінці показано перший, другий ми лише перевіряємо.</p>
 <label for="reply">Текст для надсилання
 <textarea class="field" id="reply" readonly></textarea></label>
 <button class="go" id="copy" type="button">Скопіювати</button>
@@ -104,25 +104,48 @@ footer{padding:28px 0 12px}
 <script src="cities.js"></script>
 <script>
 const Calc = (() => {
-  const rule = /*RULE*/null, baseline = /*BASELINE*/null;
+  const rule = /*RULE*/null, baseline = /*BASELINE*/null, second = /*RULE_V2*/null;
   let list;
   const load = () => list ??= fetch("cities.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(makeCities).catch((error) => { list = null; throw error; });
   load().catch(() => {});
+  /** Момент народження в UTC, зсунутий на shift хвилин. */
+  const moved = (day, at, {tz, lat, lng}, shift) => {
+    const [ms] = Shadow.moments(day, at, tz);
+    if (ms === undefined) throw Object.assign(new Error(), {name: "NonexistentTime"});
+    const utc = new Date(ms + shift * 6e4).toISOString();
+    return {day: utc.slice(0, 10), at: utc.slice(11, 16), tz: "UTC", lat, lng};
+  };
+  // Правило, що віддає лише силу кожної планети: 2 * вага * сила. Так друга версія бере силу з core.js.
+  const PLANETS = Object.keys(second.weights).filter((p) => p !== "asc" && p !== "mc");
+  const power = {
+    rule: {...rule, points: {planet: 1, sign: 0, house: 0}, archetypes: Object.fromEntries(PLANETS.map((p) => [p, {planets: [p], signs: [], houses: []}]))},
+    baseline: Object.fromEntries(["with_time", "no_time"].map((k) => [k, Object.fromEntries(PLANETS.map((p) => [p, [0, 1]]))])),
+  };
+  const flat = (places) => Object.fromEntries(places.flatMap((p) => p.archetypes.map((a) => [a, p.score])));
   return {
     rule: baseline.rule,
+    rule2: second.version,
+    /** Бали за другою версією правила: лише для порівняння, на сторінці не показуються.
+        Без часу народження карта береться на полудень, без кутів і домів. */
+    scores2(day, at, city, shift) {
+      const chart = Shadow.birthChart(moved(day, at || "12:00", city, shift));
+      if (!at) { delete chart.positions.asc; delete chart.positions.mc; chart.houses = {}; chart.hasTime = false; }
+      const strong = flat(Shadow.rankArchetypes(chart, power)), [planet, sign, house] = second.points;
+      const base = second.baseline[at ? "with_time" : "no_time"];
+      return Object.fromEntries(Object.entries(second.archetypes).map(([name, a]) => {
+        const links = Object.entries(a.planets);
+        let sum = planet * links.reduce((n, [p, v]) => n + v * strong[p], 0) / links.reduce((n, [, v]) => n + v, 0);
+        for (const [p, weight] of Object.entries(second.weights)) if (p in chart.positions)
+          sum += weight * (sign * (a.signs[Shadow.signOf(chart.positions[p])] || 0) + house * (a.houses[chart.houses[p]] || 0));
+        return [name, (sum - base[name][0]) / base[name][1]];
+      }));
+    },
     cities: async (query) => (await load()).search(query),
     /** Бали 12 архетипів; shift зсуває час на стільки хвилин. */
-    scores(day, at, {tz, lat, lng}, shift) {
-      let birth = {day, at, tz, lat, lng};
-      if (at) {
-        const [ms] = Shadow.moments(day, at, tz);
-        if (ms === undefined) throw Object.assign(new Error(), {name: "NonexistentTime"});
-        const utc = new Date(ms + shift * 6e4).toISOString();
-        birth = {day: utc.slice(0, 10), at: utc.slice(11, 16), tz: "UTC", lat, lng};
-      }
-      const places = Shadow.rankArchetypes(Shadow.birthChart(birth), {rule, baseline});
-      return Object.fromEntries(places.flatMap((p) => p.archetypes.map((a) => [a, p.score])));
+    scores(day, at, city, shift) {
+      const birth = at ? moved(day, at, city, shift) : {day, at, tz: city.tz, lat: city.lat, lng: city.lng};
+      return flat(Shadow.rankArchetypes(Shadow.birthChart(birth), {rule, baseline}));
     },
   };
 })();
@@ -209,7 +232,7 @@ function check() {
 const leaders = (s) => { const best = Math.max(...Object.values(s)); return Object.keys(s).filter((k) => best - s[k] < TIE); };
 const names = (keys) => keys.map((k) => T[k].name);
 
-function draw(a, scores, keys, off) {
+function draw(a, {scores, keys, off}, second) {
   const ranked = Object.keys(scores).sort((x, y) => scores[y] - scores[x] || (keys.includes(y) - keys.includes(x)));
   const extra = ranked.slice(0, 3).filter((k) => !keys.includes(k));
   $("result-title").textContent = "За картою: " + names(keys).join(" або ");
@@ -229,7 +252,7 @@ function draw(a, scores, keys, off) {
     "За картою: " + names(keys).join(" або ") + "; додаткові: " + names(extra).join(", "),
     "За тестом: " + names(leaders(a.scores)).join(", "),
     "",
-    `[arch1;form=hero;try=${tries};time=${a.sure};rule=${Calc.rule};key=${keys.join(",")};extra=${extra.join(",")};off=${off.join(",")};chart=${pairs(scores, (n) => n.toFixed(2))};test=${pairs(a.scores, String)}]`].join("\n");
+    `[arch1;form=hero;try=${tries};time=${a.sure};rule=${Calc.rule};key=${keys.join(",")};extra=${extra.join(",")};off=${off.join(",")};chart=${pairs(scores, (n) => n.toFixed(2))};test=${pairs(a.scores, String)};rule2=${Calc.rule2};key2=${second.keys.join(",")};off2=${second.off.join(",")};chart2=${pairs(second.scores, (n) => n.toFixed(2))}]`].join("\n");
   $("copied").textContent = "";
 }
 
@@ -244,12 +267,15 @@ $("survey").addEventListener("submit", async (e) => {
   }
   $("go").disabled = true;
   try {
-    const scores = await Calc.scores(a.day, a.at, city, 0), keys = leaders(scores), off = [];
-    if (a.at) for (let m = -MARGIN[a.sure]; m <= MARGIN[a.sure]; m += 5)
-      for (const k of leaders(await Calc.scores(a.day, a.at, city, m))) if (!keys.includes(k) && !off.includes(k)) off.push(k);
+    const both = [Calc.scores, Calc.scores2].map((rule) => {
+      const scores = rule(a.day, a.at, city, 0), keys = leaders(scores), off = [];
+      if (a.at) for (let m = -MARGIN[a.sure]; m <= MARGIN[a.sure]; m += 5)
+        for (const k of leaders(rule(a.day, a.at, city, m))) if (!keys.includes(k) && !off.includes(k)) off.push(k);
+      return {scores, keys, off};
+    });
     // try рахує, скільки разів бали змінювали після показу архетипу.
     const now = JSON.stringify(a.scores); if (now !== lastScores) { tries++; lastScores = now; }
-    draw(a, scores, keys, off); save();
+    draw(a, ...both); save();
     $("result").hidden = false; $("result-title").focus();
   } catch (error) {
     if (error?.name === "NonexistentTime") { show("at", "Такого часу того дня не було: годинники перевели вперед."); $("at").focus(); }

@@ -49,6 +49,16 @@ def read(text: str) -> list[dict]:
             "attempts": int(fields["try"]),
             "bot_rule": fields["rule"],
         }
+        if "chart2" in fields:
+            second = _numbers(fields["chart2"], float)
+            person["v2"] = {
+                "key": _names(fields["key2"]),
+                "ranking": {
+                    k.capitalize(): second[k] for k in sorted(second, key=lambda k: -second[k])
+                },
+                "key_if_time_is_off": _names(fields["off2"]),
+                "rule": fields["rule2"],
+            }
         if person not in people:
             people.append(person)
     return people

@@ -26,6 +26,7 @@ def build(dist: Path = DIST) -> None:
         "TEXTS": {k: {n: t[n] for n in ("name", "light", "shadow")} for k, t in texts.items()},
         "RULE": json.loads((DATA / "rule.json").read_text("utf-8")),
         "BASELINE": json.loads((DATA / "baseline.json").read_text("utf-8")),
+        "RULE_V2": json.loads((ROOT / "survey" / "rule_v2.json").read_text("utf-8")),
     }
     for name, value in values.items():
         mark = f"/*{name}*/null"
