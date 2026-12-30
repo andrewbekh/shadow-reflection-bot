@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архетип: карта і тест</title>
+<meta name="claude:search" content="Сторінка для порівняння архетипу за натальною картою з результатом тесту на 12 архетипів. Людина вписує 12 балів і дані народження, бачить архетип за картою і копіює текст, щоб надіслати його. Жовто-червоне оформлення в дусі карт Таро.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--sun:#f9c638;--ink:#3a1526;--red:#b92c1b;--pale:#fff8dd;--sky:#8ec5cf}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.band>*{max-width:760px;margin-inline:auto}
+.top{background:var(--sun)}.pale{background:var(--pale)}.sky{background:var(--sky)}
+button,input,textarea{font:inherit;color:inherit}
+.main,.second{display:inline-block;min-height:48px;padding:10px 22px;border-radius:6px;font-weight:600;text-decoration:none;cursor:pointer;border:2px solid var(--red);background:var(--red);color:#fff}
+.main:hover{background:#97200f}.main:disabled{opacity:.6;cursor:progress}
+.second{background:none;border-color:var(--ink);color:var(--ink)}
+:focus-visible{outline:3px solid #1f6f82;outline-offset:2px}
+label,legend{font-weight:600}
+input:not([type=radio]),textarea{display:block;width:100%;min-height:48px;margin:6px 0 16px;padding:10px 12px;border:2px solid var(--ink);border-radius:6px;background:#fff}
+fieldset{border:0;padding:0;margin:0 0 10px}
+.choice{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+.choice input{width:20px;height:20px;flex:none;accent-color:var(--red)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:0 14px;align-items:center;padding:7px 0;border-top:1px solid #3a152633}
+.score input{margin:0;text-align:center}.score small{display:block;font-weight:400}
+.score .error{grid-column:1/-1}
+small,.small{font-size:14px;line-height:1.45}
+.error{color:#97200f;font-weight:600;margin:0 0 12px}.error:empty{display:none}
+[aria-invalid=true]{border-color:var(--red)!important;outline:2px solid var(--red)}
+#city-options button{display:block;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+.bars{list-style:none;padding:0;margin:0}
+.bars li{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:12px;align-items:center;padding:4px 0}
+.bars i{display:block;height:14px;background:var(--red);border-radius:3px}.bars b{text-align:right}
+textarea{font-size:14px;line-height:1.4;min-height:190px;resize:vertical}
+</style>
+</head>
+<body>
+<header class="band top">
+<h1>Чи збігається твій архетип із натальною картою?</h1>
+<p>Пройди тест на 12 архетипів, впиши бали й дані народження. Після цього побачиш, який архетип виходить за картою, і зможеш надіслати результат людині, яка дала тобі це посилання.</p>
+<p>Дата, час і місто народження лишаються у твоєму браузері. Сторінка нікуди нічого не надсилає сама.</p>
+<a class="main" href="https://psytests.org/typo/heropm.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
+<p class="small" style="margin-top:12px">Тест на сайті psytests.org, безкоштовний, без реєстрації, російською мовою. Наприкінці буде список із 12 архетипів і балів. Повернися з ним сюди.</p>
+</header>
+
+<form id="survey" novalidate>
+<section class="band"><div>
+<h2>Бали з тесту</h2>
+<p>Порядок такий самий, як у результаті тесту. Кожне число від 6 до 30.</p>
+<div id="scores"></div>
+</div></section>
+
+<section class="band pale"><div>
+<h2>Дані народження</h2>
+<label for="day">Дата народження</label>
+<input id="day" type="date" min="1900-01-01"><p class="error" id="day-error"></p>
+<fieldset id="certainty"><legend>Наскільки точно ти знаєш час?</legend>
+<label class="choice"><input type="radio" name="certainty" id="c-exact" value="exact"> Точно: з документа або від батьків</label>
+<label class="choice"><input type="radio" name="certainty" id="c-approx" value="approx"> Приблизно, з похибкою до години</label>
+<label class="choice"><input type="radio" name="certainty" id="c-unknown" value="unknown"> Не знаю часу</label>
+</fieldset><p class="error" id="certainty-error"></p>
+<div id="time-field"><label for="at">Час народження</label>
+<input id="at" type="time"><p class="error" id="at-error"></p>
+<p class="small">Місцевий час, як у документі. Літній час врахується сам.</p></div>
+<label for="city">Місто або село народження</label>
+<input id="city" type="text" autocomplete="off" maxlength="80">
+<p class="small" id="city-status" role="status">Напиши назву й обери місце зі списку.</p>
+<div id="city-options"></div><p class="error" id="city-error"></p>
+<button class="main" id="go" type="submit">Показати архетип за картою</button>
+<p class="error" id="form-error" role="alert" style="margin-top:14px"></p>
+</div></section>
+</form>
+
+<div id="result" hidden>
+<section class="band top"><div>
+<h2 id="result-title" tabindex="-1"></h2>
+<div id="result-text"></div>
+</div></section>
+<section class="band"><div><h2>Твій тест</h2><ol class="bars" id="bars"></ol></div></section>
+<section class="band sky"><div>
+<h2>Надішли результат</h2>
+<p>Скопіюй текст і встав його в повідомлення людині, яка дала тобі посилання. Дати, часу й міста народження в ньому немає.</p>
+<label for="reply">Текст для надсилання</label>
+<textarea id="reply" readonly></textarea>
+<button class="main" id="copy" type="button">Скопіювати</button>
+<p id="copied" role="status" style="margin-top:12px"></p>
+<p class="small">Навіщо це: ми порівнюємо архетип за картою з тестом приблизно в 10 людей. Надсилаючи текст, ти погоджуєшся, що ця людина порівняє його з іншими за допомогою ШІ-помічника Claude. Щоб видалити результат, просто напиши їй.</p>
+</div></section>
+</div>
+<footer class="band pale"><p class="small">Дослід для самопізнання, а не психологічна чи медична оцінка. Для людей від 18 років. <a href="https://github.com/andrewbekh/shadow-reflection-bot">Відкритий код</a>, AGPL-3.0. Міста: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</p></footer>
+<!--CALC-->
+<script>
+{
+const T = /*TEXTS*/null;
+const ORDER = [["innocent","Простодушный"],["orphan","Славный малый"],["hero","Герой"],["caregiver","Заботливый"],["seeker","Искатель"],["rebel","Бунтарь"],["lover","Любовник"],["creator","Творец"],["ruler","Правитель"],["magician","Маг"],["sage","Мудрец"],["jester","Шут"]];
+const MARGIN = {exact: 15, approx: 60}, TIE = 1e-9;
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+let city = null, asked = 0, timer, tries = 0, lastScores = "";
+
+for (const [key, label] of ORDER) {
+  const row = el("div", null, "score"), name = el("label", label), input = el("input"), err = el("p", "", "error");
+  name.htmlFor = input.id = "s-" + key; err.id = "s-" + key + "-error";
+  if (T[key].name !== label) name.append(el("small", T[key].name));
+  Object.assign(input, {type: "number", min: 6, max: 30, step: 1, inputMode: "numeric", autocomplete: "off"});
+  row.append(name, input, err); $("scores").append(row);
+}
+const certainty = () => document.querySelector("[name=certainty]:checked")?.value;
+const syncTime = () => { $("time-field").hidden = certainty() === "unknown"; };
+
+// Чернетка живе лише в цій вкладці: щоб не зникла, поки людина проходить тест.
+const FIELDS = [...ORDER.map(([k]) => "s-" + k), "day", "at"];
+const draft = () => ({fields: FIELDS.map((i) => $(i).value), certainty: certainty(), city, text: $("city").value, tries, lastScores});
+const save = () => { try { sessionStorage.setItem("draft", JSON.stringify(draft())); } catch {} };
+try {
+  const d = JSON.parse(sessionStorage.getItem("draft"));
+  if (d) {
+    FIELDS.forEach((id, i) => { $(id).value = d.fields[i] ?? ""; });
+    if (d.certainty) $("c-" + d.certainty).checked = true;
+    city = d.city; $("city").value = d.text; tries = d.tries; lastScores = d.lastScores;
+    if (city) $("city-status").textContent = "Обрано: " + city.label;
+  }
+} catch {}
+syncTime();
+$("survey").addEventListener("input", () => { syncTime(); $("result").hidden = true; save(); });
+
+async function search() {
+  const text = $("city").value.trim(), mine = ++asked;
+  if (text.length < 2) return;
+  $("city-status").textContent = "Шукаємо…";
+  let found;
+  try { found = await Calc.cities(text); } catch { found = null; }
+  if (mine !== asked) return;
+  if (!found) { $("city-status").textContent = "Список міст не завантажився. Онови сторінку й спробуй ще раз."; return; }
+  $("city-status").textContent = found.length ? "Обери своє місце зі списку:" : "Не знайшли. Перевір назву або впиши найближче більше місто.";
+  $("city-options").replaceChildren(...found.map((c) => {
+    const b = el("button", c.label); b.type = "button";
+    b.onclick = () => { city = c; $("city").value = c.label; $("city-status").textContent = "Обрано: " + c.label; $("city-options").replaceChildren(); show("city", ""); $("city").focus(); save(); };
+    return b;
+  }));
+}
+$("city").addEventListener("input", () => { city = null; asked++; $("city-options").replaceChildren(); clearTimeout(timer); timer = setTimeout(search, 350); });
+$("city").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); search(); } });
+
+function show(id, message) {
+  $(id + "-error").textContent = message;
+  const field = $(id);
+  if (message) { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", id + "-error"); }
+  else field.removeAttribute("aria-invalid");
+  return !message;
+}
+function age(day) {
+  const [y, m, d] = day.split("-").map(Number), now = new Date();
+  return now.getFullYear() - y - (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d) ? 1 : 0);
+}
+function check() {
+  const scores = {}; let ok = true;
+  for (const [key] of ORDER) {
+    const v = $("s-" + key).value.trim(), good = /^\d{1,2}$/.test(v) && +v >= 6 && +v <= 30;
+    ok = show("s-" + key, good ? "" : "Потрібне число від 6 до 30.") && ok;
+    scores[key] = +v;
+  }
+  const day = $("day").value, at = $("at").value, sure = certainty();
+  ok = show("day", !day ? "Вкажи дату народження." : day < "1900" || age(day) > 126 || age(day) < 0 ? "Перевір рік народження." : age(day) < 18 ? "Ця сторінка лише для людей від 18 років." : "") && ok;
+  ok = show("certainty", sure ? "" : "Обери один варіант.") && ok;
+  ok = show("at", !sure || sure === "unknown" || at ? "" : "Вкажи час або обери «Не знаю часу».") && ok;
+  ok = show("city", city ? "" : "Знайди місце й обери його зі списку.") && ok;
+  return ok ? {scores, day, at: sure === "unknown" ? null : at, sure} : null;
+}
+const leaders = (s) => { const best = Math.max(...Object.values(s)); return Object.keys(s).filter((k) => best - s[k] < TIE); };
+const names = (keys) => keys.map((k) => T[k].name);
+
+function draw(a, scores, keys, off) {
+  const ranked = Object.keys(scores).sort((x, y) => scores[y] - scores[x] || (keys.includes(y) - keys.includes(x)));
+  const extra = ranked.slice(0, 3).filter((k) => !keys.includes(k));
+  $("result-title").textContent = "За картою: " + names(keys).join(" або ");
+  $("result-text").replaceChildren(
+    ...keys.flatMap((k) => [el("p", T[k].light), el("p", T[k].shadow)]),
+    el("p", "Додаткові архетипи: " + names(extra).join(", ") + "."),
+    ...(a.sure === "unknown" ? [el("p", "Без часу народження результат орієнтовний.")] : off.length ? [el("p", "Якщо час народження трохи інший, першим може стати: " + names(off).join(", ") + ".")] : []));
+  const test = Object.keys(a.scores).sort((x, y) => a.scores[y] - a.scores[x]);
+  $("bars").replaceChildren(...test.map((k) => {
+    const li = el("li"), track = el("span"), bar = el("i");
+    bar.style.width = (a.scores[k] / 30) * 100 + "%"; track.append(bar);
+    li.append(el("span", T[k].name), track, el("b", a.scores[k])); return li;
+  }));
+  const pairs = (o, f) => ORDER.map(([k]) => k + ":" + f(o[k])).join(",");
+  $("reply").value = [
+    "Мій результат: архетип за картою і тест",
+    "За картою: " + names(keys).join(" або ") + "; додаткові: " + names(extra).join(", "),
+    "За тестом: " + names(leaders(a.scores)).join(", "),
+    "",
+    `[arch1;try=${tries};time=${a.sure};rule=${Calc.rule};key=${keys.join(",")};extra=${extra.join(",")};off=${off.join(",")};chart=${pairs(scores, (n) => n.toFixed(2))};test=${pairs(a.scores, String)}]`].join("\n");
+  $("copied").textContent = "";
+}
+
+$("survey").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("form-error").textContent = "";
+  const a = check();
+  if (!a) {
+    $("form-error").textContent = "Перевір позначені поля.";
+    const bad = document.querySelector("[aria-invalid=true]"); (bad.matches("fieldset") ? bad.querySelector("input") : bad).focus();
+    return;
+  }
+  $("go").disabled = true;
+  try {
+    const scores = await Calc.scores(a.day, a.at, city, 0), keys = leaders(scores), off = [];
+    if (a.at) for (let m = -MARGIN[a.sure]; m <= MARGIN[a.sure]; m += 5)
+      for (const k of leaders(await Calc.scores(a.day, a.at, city, m))) if (!keys.includes(k) && !off.includes(k)) off.push(k);
+    // try рахує, скільки разів бали змінювали після показу архетипу.
+    const now = JSON.stringify(a.scores); if (now !== lastScores) { tries++; lastScores = now; }
+    draw(a, scores, keys, off); save();
+    $("result").hidden = false; $("result-title").focus();
+  } catch (error) {
+    if (error?.name === "NonexistentTime") { show("at", "Такого часу того дня не було: годинники перевели вперед."); $("at").focus(); }
+    else { console.error(error); $("form-error").textContent = "Не вдалося порахувати карту. Онови сторінку й спробуй ще раз."; }
+  } finally { $("go").disabled = false; }
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("reply").value); $("copied").textContent = "Скопійовано. Тепер встав текст у повідомлення."; }
+  catch { $("reply").focus(); $("reply").select(); $("copied").textContent = "Текст виділено. Скопіюй його вручну."; }
+});
+}
+</script>
+</body>
+</html>
