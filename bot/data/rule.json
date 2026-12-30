@@ -1,0 +1,39 @@
+{
+  "_about": "Правило балів: припущення, яке можна замінити. Після зміни запусти: python -m scripts.build_baseline",
+  "_source": "Планети, знаки й доми: https://astrology-api.io/blog/how-to-calculate-jungian-archetype-from-birth-chart. Рядок orphan і формула сили планети додані в цьому проєкті.",
+  "points": {"planet": 3, "sign": 2, "house": 2},
+  "weights": {
+    "sun": 1, "moon": 1, "asc": 1, "mercury": 0.8, "venus": 0.9, "mars": 0.9, "jupiter": 0.8,
+    "saturn": 0.8, "uranus": 0.6, "neptune": 0.6, "pluto": 0.6, "mc": 0.7
+  },
+  "strength": {
+    "angle_orb": 15,
+    "angles": {"asc": 1, "mc": 0.8, "dsc": 0.6, "ic": 0.5},
+    "own_sign": 0.25,
+    "exaltation": 0.25,
+    "rules_ascendant": 1,
+    "rules_light_or_mc": 0.5,
+    "aspect": 0.5
+  },
+  "aspects": [
+    {"angle": 0, "orb": 8, "weight": 1},
+    {"angle": 180, "orb": 8, "weight": 0.8},
+    {"angle": 90, "orb": 7, "weight": 0.8},
+    {"angle": 120, "orb": 7, "weight": 0.6},
+    {"angle": 60, "orb": 5, "weight": 0.4}
+  ],
+  "archetypes": {
+    "hero": {"planets": ["sun", "mars"], "signs": ["Ari", "Leo"], "houses": [1, 10]},
+    "caregiver": {"planets": ["moon"], "signs": ["Can", "Vir"], "houses": [4, 6]},
+    "seeker": {"planets": ["jupiter", "uranus"], "signs": ["Sag", "Aqu"], "houses": [9, 3]},
+    "rebel": {"planets": ["uranus", "mars"], "signs": ["Aqu", "Ari"], "houses": [11, 8]},
+    "lover": {"planets": ["venus", "neptune"], "signs": ["Lib", "Tau"], "houses": [7, 5]},
+    "creator": {"planets": ["venus", "sun"], "signs": ["Leo", "Lib"], "houses": [5, 12]},
+    "ruler": {"planets": ["saturn", "sun"], "signs": ["Cap", "Sco"], "houses": [10, 1]},
+    "magician": {"planets": ["pluto", "mercury"], "signs": ["Sco", "Gem"], "houses": [8, 12]},
+    "sage": {"planets": ["mercury", "jupiter"], "signs": ["Gem", "Sag"], "houses": [9, 3]},
+    "jester": {"planets": ["mercury", "jupiter"], "signs": ["Gem", "Sag"], "houses": [5, 11]},
+    "innocent": {"planets": ["venus", "jupiter"], "signs": ["Pis", "Tau"], "houses": [4, 12]},
+    "orphan": {"planets": ["moon", "saturn"], "signs": ["Can", "Pis"], "houses": [6, 11]}
+  }
+}
