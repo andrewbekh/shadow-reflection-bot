@@ -55,7 +55,7 @@ def build(dist: Path = DIST) -> None:
     shutil.copytree(ROOT / "site", dist)
     data = dist / "data"
     data.mkdir()
-    for name in ("rule", "baseline", "archetypes", "shadow_signs"):
+    for name in ("rule", "baseline", "archetypes", "shadow_signs", "figures"):
         shutil.copy(ROOT / "bot" / "data" / f"{name}.json", data)
     shutil.copytree(ROOT / "data" / "tarot", dist / "tarot", ignore=shutil.ignore_patterns("*.md"))
     # У JavaScript \w не бачить кирилиці, тому клас літер записано повністю.

@@ -38,9 +38,9 @@ async function getData(name) {
 
 const CONNECTION = "Не вдалося завантажити сторінку повністю. Перевір інтернет і онови її.";
 const ready = (async () => {
-  const [rule, baseline, texts, shadowSigns, crisis, tarot] = await Promise.all(
-    ["rule", "baseline", "archetypes", "shadow_signs", "crisis"].map(getData).concat(fetch("tarot/cards.json").then(r => r.json())));
-  return { rule, baseline, texts, shadowSigns, crisis: new RegExp(crisis.pattern, "iu"), tarot: tarot.cards };
+  const [rule, baseline, texts, shadowSigns, figures, crisis, tarot] = await Promise.all(
+    ["rule", "baseline", "archetypes", "shadow_signs", "figures", "crisis"].map(getData).concat(fetch("tarot/cards.json").then(r => r.json())));
+  return { rule, baseline, texts, shadowSigns, figures, crisis: new RegExp(crisis.pattern, "iu"), tarot: tarot.cards };
 })();
 ready.catch(() => showError(CONNECTION));
 
@@ -90,7 +90,7 @@ async function findPlace(preferred) {
     return;
   }
   const chosen = options.find(p => p.id === preferred) || (options.length === 1 ? options[0] : null);
-  $("options").replaceChildren(...options.map(p => el("label", {},
+  $("options").replaceChildren(...options.map(p => el("label", { className: "choice" },
     el("input", { type: "radio", name: "city", value: p.id, checked: p === chosen }), p.label)));
 }
 
@@ -112,9 +112,15 @@ async function fill(form) {
   $("place").value = form.query;
   await findPlace(form.city?.id);
 }
-$("sample").addEventListener("click", () => {
+const KYIV = { id: 703448, title: "Київ", label: "Київ, Україна", tz: "Europe/Kyiv", lat: 50.45466, lng: 30.5238 };
+const SAMPLES = { innocent: ["1996-03-20", "07:30"], caregiver: ["1998-06-24", "13:30"], rebel: ["1997-02-12", "12:30"] };
+$("samples").addEventListener("click", event => {
+  const sample = SAMPLES[event.target.dataset.sample];
+  if (!sample) return;
   showError("");
-  fill({ day: "1990-06-15", at: "14:30", query: "Київ" });
+  const form = { day: sample[0], at: sample[1], query: "Київ", city: KYIV };
+  fill(form);
+  calculate(form);
 });
 
 function dayProblem(day) {
@@ -139,6 +145,21 @@ $("birth").addEventListener("submit", async event => {
   await calculate({ day, at, query: $("place").value.trim(), city });
 });
 
+/** Нові тексти. Поки вони є не для всіх архетипів, решта показує попередній профіль. */
+function describe(chart, places, data) {
+  const written = places[0].archetypes.filter(a => data.figures.archetypes[a]);
+  const factors = Shadow.figureFactors(chart, data);
+  return {
+    written: written.map(a => {
+      const own = data.figures.archetypes[a];
+      return {
+        name: data.texts[a].name, origin: own.origin, essence: own.essence, evidence: Shadow.evidence(chart, places[0], a, data),
+        figures: Object.entries(data.figures.figures).map(([key, figure]) => ({ key, ...figure, ...own[key], factors: factors[key] })),
+      };
+    }),
+  };
+}
+
 const MONTHS = "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня".split(" ");
 
 async function calculate(form) {
@@ -160,10 +181,16 @@ async function calculate(form) {
     birth: `${d} ${MONTHS[m - 1]} ${y}, ${at || "час невідомий"}, ${city.label}`,
     hasTime: chart.hasTime,
     repeatedHour: at && Shadow.moments(day, at, city.tz).length > 1,
-    archetypes: places.flatMap((p, i) => p.archetypes.map(a => ({ name: data.texts[a].name, main: i === 0, tarot: data.tarot[a] }))),
+    archetypes: places.flatMap((p, i) => p.archetypes.map(a => ({ name: data.texts[a].name, light: data.texts[a].light, main: i === 0, tarot: data.tarot[a] }))),
     profile: Shadow.readyProfile(chart, places, data),
     ...Shadow.readySpheres(chart, places, data),
+    ...describe(chart, places, data),
   };
+  const [first] = result.written;
+  if (first) result.spheres.push({
+    key: "figures", name: "Чотири фігури", steps: first.figures.map(f => f.name),
+    sets: [0, 1].map(i => first.figures.map(f => f.questions[i])),
+  });
   // Відповіді прив'язані до тексту питання, тому лишаються й після зміни даних.
   if (JSON.stringify(form) !== JSON.stringify(state.form)) Object.assign(state, { form, turns: {}, tab: null });
   save();
@@ -179,13 +206,31 @@ function showForm() {
 
 const names = list => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " і " + list.at(-1);
 
-function card(archetype) {
+const image = t => el("img", { src: "tarot/" + t.image, alt: t.alt, width: t.width, height: t.height });
+const p = (textContent, className = "") => el("p", { textContent, className });
+const rows = list => list.map(f => el("div", {}, el("dt", { textContent: f.point.replace(" (", ", ").replace(")", "") }), el("dd", { textContent: f.text })));
+
+/** Ключовий архетип: ілюстрація й опис поруч. */
+function keyTiles(archetype) {
+  const t = archetype.tarot, fresh = result.written.find(w => w.name === archetype.name);
+  const text = fresh ? [...fresh.essence.map(x => p(x)), p(fresh.origin, "small")] : [p(result.profile[0]), p(result.profile[2])];
+  return el("div", { className: "two" },
+    el("div", { className: "tile soft peach picture" }, image(t), el("span", { className: "chip dark", textContent: "Таро: " + t.card_uk })),
+    el("div", { className: "tile soft stack essence" }, el("h2", { textContent: archetype.name }), ...text));
+}
+
+function otherTile(archetype) {
   const t = archetype.tarot;
-  const face = el("img", { src: "tarot/" + t.image, alt: t.alt });
-  const caption = el("figcaption", {}, el("b", { textContent: archetype.name }));
-  caption.append(el("span", { textContent: `Карта Таро: ${t.card_uk}` }), el("p", { textContent: t.reason }));
-  if (archetype.main) caption.append(el("p", { textContent: `Її тінь: ${t.shadow}` }));
-  return el("figure", { className: archetype.main ? "key" : "" }, el("div", { className: "card" }, face), caption);
+  return el("div", { className: "tile soft other" }, image(t),
+    el("div", { className: "stack" }, p("поруч", "pixel"), el("h2", { textContent: archetype.name }), p(archetype.light), p("Таро: " + t.card_uk, "small")));
+}
+
+const LOOKS = { persona: "tile soft", shadow: "tile soft dusk shadow", soul: "tile soft breathe soul", self: "tile arch" };
+function figureTile(f) {
+  const inside = [el("h3", { textContent: f.name }), p(f.about, "small"), p(f.text), ...(f.voice ? [p(`«${f.voice}»`, "voice")] : []),
+    el("dl", {}, ...rows(f.factors)), el("ul", {}, ...f.questions.map(q => el("li", { textContent: q })))];
+  const framed = f.key === "shadow" || f.key === "soul";
+  return framed ? el("div", { className: LOOKS[f.key] }, el("article", { className: "glass" }, ...inside)) : el("article", { className: LOOKS[f.key] }, ...inside);
 }
 
 function showResult() {
@@ -193,17 +238,19 @@ function showResult() {
   $("result").hidden = false;
   $("whose").textContent = result.birth;
   const main = result.archetypes.filter(a => a.main);
-  $("headline").textContent = `Твоя карта натякає: ${names(main.map(a => a.name))}`;
-  $("cards").replaceChildren(...result.archetypes.map(card));
-
-  const titles = ["Ключовий архетип", "Інші голоси", "Тінь"];
+  $("headline").replaceChildren(el("span", { className: "sunset", textContent: names(main.map(a => a.name)) }));
   const warnings = [];
   if (!result.hasTime) warnings.push("Без часу народження результат орієнтовний: немає Асцендента й домів, а ключовий архетип часто виходить іншим.");
   if (result.repeatedHour) warnings.push("Тієї ночі годинник переводили назад, тож цей час був двічі. Тут узято перший із них.");
-  $("profile").replaceChildren(
-    ...result.profile.map((text, i) => el("div", {}, el("h2", { textContent: titles[i] }), el("p", { textContent: text }))),
-    el("p", { className: "wide", textContent: [...warnings, "Це гіпотеза для роздумів, а не висновок про тебе. Відповідності між архетипами, Таро й картою є припущенням цього проєкту."].join(" ") }),
-  );
+  if (result.written.length < main.length) warnings.push("Для цього архетипу нові тексти ще пишуться, тому поки показано старий опис.");
+  $("warnings").hidden = !warnings.length;
+  $("warnings").replaceChildren(...warnings.map(w => p(w, "notice")));
+  $("profile").replaceChildren(...main.map(keyTiles));
+  $("others").replaceChildren(...result.archetypes.filter(a => !a.main).map(otherTile));
+  $("figures").hidden = $("chart").hidden = !result.written.length;
+  $("figures").replaceChildren(...result.written.flatMap(w => [
+    ...(result.written.length > 1 ? [el("h2", { textContent: w.name })] : []), el("div", { className: "figures" }, ...w.figures.map(figureTile))]));
+  $("chart").querySelector("dl").replaceChildren(...result.written.flatMap(w => rows(w.evidence)));
   $("lead").textContent = "Чотири питання в кожній сфері ведуть від конкретної ситуації до маленького кроку."
     + (result.start ? ` Почни зі сфери «${result.start.sphere}»: на неї у твоїй карті вказує ${result.start.planet}.` : " Почни з тієї сфери, яка зараз важливіша.");
   $("note").textContent = "";
@@ -218,7 +265,7 @@ const current = sphere => sphere.sets[(state.turns[sphere.key] || 0) % sphere.se
 function showTabs() {
   $("tabs").replaceChildren(...result.spheres.map(sphere => {
     const on = sphere.key === state.tab;
-    const tab = el("button", { type: "button", id: "tab-" + sphere.key, textContent: sphere.name, tabIndex: on ? 0 : -1 });
+    const tab = el("button", { type: "button", className: "pill", id: "tab-" + sphere.key, textContent: sphere.name, tabIndex: on ? 0 : -1 });
     tab.setAttribute("role", "tab");
     tab.setAttribute("aria-selected", on);
     tab.setAttribute("aria-controls", "questions");
@@ -238,16 +285,16 @@ function showQuestions() {
   const sphere = result.spheres.find(s => s.key === state.tab);
   $("questions").setAttribute("aria-labelledby", "tab-" + sphere.key);
   const fields = current(sphere).map((question, i) => {
-    const area = el("textarea", { id: "answer-" + i, value: state.answers[question] || "", placeholder: "Твоя відповідь" });
+    const area = el("textarea", { className: "field", id: "answer-" + i, value: state.answers[question] || "", placeholder: "Твоя відповідь" });
     area.addEventListener("input", () => {
       if (area.value.trim()) state.answers[question] = area.value;
       else delete state.answers[question];
       save();
     });
     area.addEventListener("change", () => checkCrisis(area));
-    return el("label", { className: "q" }, el("span", { textContent: STEPS[i] || "" }), question, area);
+    return el("label", { className: "q" }, el("span", { className: "pixel", textContent: (sphere.steps || STEPS)[i] || "" }), question, area);
   });
-  const more = el("button", { type: "button", className: "second", textContent: "Інші питання" });
+  const more = el("button", { type: "button", className: "pill", textContent: "Інші питання" });
   more.addEventListener("click", () => {
     state.turns[sphere.key] = (state.turns[sphere.key] || 0) + 1;
     save();
@@ -402,7 +449,5 @@ $("yes").addEventListener("click", () => {
   scrollTo(0, 0);
 });
 
-$("rays").innerHTML = Array.from({ length: 16 }, (_, i) =>
-  `<path transform="rotate(${i * 22.5} 452 214)" d="${i % 2 ? "M444 108l8-58 8 58z" : "M440 110c14-22-10-40 10-74 4 34 24 46 14 74z"}"/>`).join("");
 load();
 if (state.form) fill(state.form).then(() => calculate(state.form));

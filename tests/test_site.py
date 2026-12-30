@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from bot.archetypes import gap, top_archetypes
+from bot.archetypes import gap, load_rule, top_archetypes
 from bot.chart import NonexistentTime, birth_chart
 from bot.messages import SUPPORT
 from bot.profile import ready_profile, sphere_order
@@ -79,6 +79,20 @@ def test_browser_matches_the_bot():
 def test_skipped_hour():
     skipped = {"day": "2003-03-30", "at": "03:30", "tz": "Europe/Kyiv", "lat": 50.45, "lng": 30.52}
     assert in_browser([skipped]) == [None]
+
+
+def test_figures_are_complete():
+    """Кожен написаний архетип має чотири фігури й пояснення для всіх своїх показників."""
+    data = json.loads((ROOT / "bot" / "data" / "figures.json").read_text("utf-8"))
+    for name, own in data["archetypes"].items():
+        for figure in data["figures"]:
+            assert own[figure]["text"] and len(own[figure]["questions"]) == 2, (name, figure)
+        rule = load_rule()["archetypes"][name]
+        assert own["evidence"].keys() == {
+            *rule["planets"],
+            *rule["signs"],
+            *map(str, rule["houses"]),
+        }
 
 
 def test_support_contacts_match_the_bot():

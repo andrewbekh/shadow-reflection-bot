@@ -87,6 +87,7 @@ python -m bot
 |---|---|
 | `bot/data/rule.json` | Правило балів: відповідності архетипів, ваги, орби |
 | `bot/data/archetypes.json` | Описи архетипів, тіней і готові питання |
+| `bot/data/figures.json` | Тексти сайту: опис архетипу, Персона, Тінь, Аніма й Анімус, Самість |
 | `bot/data/shadow_signs.json` | Фрази про Марс і Ліліт у знаках |
 | `bot/messages.py` | Решта повідомлень бота |
 | `site/` | Сайт: сторінка, вигляд, розрахунок у браузері |
@@ -113,4 +114,4 @@ ruff check .
 
 [GNU AGPL-3.0](LICENSE). Kerykeion теж поширюється за AGPL, тому код бота відкритий.
 
-Назви й координати міст: [GeoNames](https://www.geonames.org), CC BY 4.0. Шрифт DejaVu Sans: `bot/fonts/LICENSE.txt`. Шрифти сайту Golos Text і Yeseva One: OFL, `site/fonts/`. Карти Таро: `data/tarot/README.md`. Бібліотеки сайту: Astronomy Engine і jsPDF, MIT. Відповідності архетипів планетам, знакам і домам спираються на [таблицю astrology-api.io](https://astrology-api.io/blog/how-to-calculate-jungian-archetype-from-birth-chart).
+Назви й координати міст: [GeoNames](https://www.geonames.org), CC BY 4.0. Шрифт DejaVu Sans: `bot/fonts/LICENSE.txt`. Шрифти сайту Onest і Handjet: OFL, `site/fonts/`. Карти Таро: `data/tarot/README.md`. Бібліотеки сайту: Astronomy Engine і jsPDF, MIT. Відповідності архетипів планетам, знакам і домам спираються на [таблицю astrology-api.io](https://astrology-api.io/blog/how-to-calculate-jungian-archetype-from-birth-chart).

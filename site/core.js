@@ -215,6 +215,34 @@ function readyProfile(chart, places, { texts, shadowSigns }) {
   ];
 }
 
+/** Планети й точки в домах або знаках фігури: за шаблоном методики. */
+function figureFactors(chart, { figures, shadowSigns }) {
+  const pos = chart.positions, phrases = figures.signs;
+  const say = (point, phrase) => point in pos ? { point: where(chart, point), text: phrase } : null;
+  const inHouses = (...houses) => PLANETS.filter(p => houses.includes(chart.houses[p])).map(p => POINTS[p]);
+  const sign = p => pos[p] === undefined ? "" : signOf(pos[p]);
+  const list = (title, planets) => planets.length ? { point: title, text: planets.join(", ") } : null;
+  return Object.fromEntries(Object.entries({
+    persona: chart.hasTime ? [say("asc", phrases.asc[sign("asc")]), { point: where(chart, "mc"), text: "напрям, у якому тебе бачать на людях" }]
+      : [say("sun", phrases.sun_persona)],
+    shadow: [say("mars", shadowSigns.mars[sign("mars")]), say("lilith", "можливе приховане бажання: " + shadowSigns.lilith[sign("lilith")]),
+      chart.hasTime && list(`8 дім ${IN_SIGN[chart.cuspSigns[8]]}`, inHouses(8).length ? inHouses(8) : ["планет тут немає"])],
+    soul: [say("moon", phrases.moon[sign("moon")]), say("venus", phrases.venus[sign("venus")])],
+    self: [say("jupiter", phrases.jupiter[sign("jupiter")]), list("У домах 9–12", inHouses(9, 10, 11, 12)),
+      !chart.hasTime && say("neptune", "спільний для твого покоління"), !chart.hasTime && say("pluto", "спільний для твого покоління")],
+  }).map(([key, rows]) => [key, rows.filter(Boolean)]));
+}
+
+/** Чому карта вказує на архетип: найвагоміші планети й точки та те, що в них збіглося з ним. */
+function evidence(chart, place, name, { rule, figures }) {
+  const own = rule.archetypes[name], say = figures.archetypes[name].evidence;
+  return reasonPoints(place.reasons).map(p => ({
+    point: where(chart, p),
+    text: [own.planets.includes(p) && say[p], own.signs.includes(signOf(chart.positions[p])) && say[signOf(chart.positions[p])],
+      own.houses.includes(chart.houses[p]) && say[chart.houses[p]]].filter(Boolean).join("; "),
+  }));
+}
+
 function readySpheres(chart, places, { texts }) {
   const planet = ["pluto", "saturn"].find(p => SPHERE_HOUSES[chart.houses[p]]);
   const first = planet && SPHERE_HOUSES[chart.houses[planet]];
@@ -226,7 +254,7 @@ function readySpheres(chart, places, { texts }) {
   };
 }
 
-const api = { moments, birthChart, rankArchetypes, topArchetypes, readyProfile, readySpheres, signOf };
+const api = { moments, birthChart, rankArchetypes, topArchetypes, readyProfile, readySpheres, figureFactors, evidence, signOf };
 root.Shadow = api;
 if (typeof module === "object") module.exports = api;
 })(globalThis);

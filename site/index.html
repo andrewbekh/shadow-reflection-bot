@@ -3,91 +3,77 @@
 <head>
 <meta charset="utf-8">
 <title>Питання до твоєї тіні</title>
-<meta name="claude:search" content="Сторінка для саморефлексії: людина вводить дату, час і місце народження й бачить ключовий архетип Юнга, два додаткові, карти Таро Вейта–Сміт, короткий профіль і тінь. Далі питання за чотирма сферами життя з полями для відповідей і скачуванням. Яскравий вигляд із жовтим сонцем і довгою тінню. Shadow work, 12 архетипів, натальна карта, коучингові питання.">
+<meta name="claude:search" content="Сторінка для саморефлексії: людина вводить дату, час і місце народження й бачить ключовий архетип Юнга, два додаткові, карти Таро Вейта–Сміт, короткий профіль і тінь. Далі питання за чотирма сферами життя з полями для відповідей і скачуванням. Спокійний світлий вигляд із великим градієнтним заголовком і заокругленими плитками. Shadow work, 12 архетипів, натальна карта, коучингові питання.">
 <meta name="viewport" content="width=device-width">
 <link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="start" class="hero">
-  <svg class="scene" viewBox="0 0 640 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7b51d"/><stop offset="1" stop-color="#fbdc6a"/></linearGradient>
-      <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e0622f"/><stop offset="1" stop-color="#b93a22"/></linearGradient>
-    </defs>
-    <path fill="url(#sky)" d="M0 0h640v760H0z"/>
-    <g id="rays" fill="#fff3c4"></g>
-    <circle cx="452" cy="214" r="92" fill="#fff8dd"/>
-    <path fill="#8ec5cf" d="M0 470 96 388l70 48 118-104 92 96 76-46 188 110v80H0z"/>
-    <path fill="#5f9fae" d="m284 332 92 96 40-25 60 87H238l62-70z"/>
-    <path fill="url(#land)" d="M0 484c150-34 420-30 640 4v272H0z"/>
-    <g fill="#3a1526">
-      <path d="M414 566C330 566 236 596 176 628c-24 13-52 9-74-6l-62-46 20 58-60-22 44 52-52 14 66 16c-24 16-34 32-32 48 40-4 92-24 128-50 80-52 176-102 262-116z"/>
-    </g>
-    <circle cx="70" cy="664" r="7" fill="#fbdc6a"/><circle cx="96" cy="650" r="7" fill="#fbdc6a"/>
-    <g>
-      <path fill="#fff8dd" d="M392 432c-8 46-14 92-16 142h84c-2-52-8-98-18-142z"/>
-      <path fill="#e9cfa0" d="M392 432c-8 46-14 92-16 142h30c0-52 4-98 14-142z"/>
-      <path fill="#c8321f" d="M388 436c20-18 40-18 58 0l22 78-18 6-12-34 4 88h-18l-8-100-10 100h-18l-4-88-10 34-18-6z"/>
-      <path fill="#8d1f1b" d="M388 436c8-8 16-12 24-13l-6 60-10 91h-8l-4-88-10 34-18-6z"/>
-      <circle cx="417" cy="398" r="25" fill="#f3c79b"/>
-      <path fill="#3a1526" d="M391 402c-4-30 14-40 28-38 18 0 28 16 24 36-10-6-18-14-22-22-6 10-16 18-30 24z"/>
-    </g>
-  </svg>
-  <section class="intro">
-    <h1>Що ховається у твоїй тіні?</h1>
-    <p>Введи дані народження. Сайт порахує натальну карту, покаже твій ключовий архетип і поставить питання про те, чого зазвичай не помічаєш.</p>
-    <form id="birth" novalidate>
-      <div class="pair">
-        <label for="day">Дата народження<input id="day" name="day" type="date" min="1900-01-01" required></label>
-        <label for="at">Місцевий час<input id="at" name="at" type="time"></label>
-      </div>
-      <label class="tick"><input id="notime" type="checkbox"> Не знаю часу</label>
-      <label for="place">Місто або село<input id="place" name="place" autocomplete="off" placeholder="Наприклад, Полтава" required></label>
-      <div id="options" role="radiogroup" aria-label="Місця з такою назвою" aria-live="polite"></div>
-      <p id="error" class="error" role="alert"></p>
-      <button class="main" id="go">Показати мій архетип</button>
-      <button type="button" class="link" id="sample">Заповнити вигаданим прикладом</button>
-    </form>
-    <p class="small">Для дорослих, від 18 років. Астрологія тут є мовою для роздумів, а не науковим чи медичним висновком. Усе рахується у твоєму браузері: дані народження й відповіді нікуди не надсилаються.</p>
-  </section>
+<main id="start" class="page">
+  <h1><span class="sunset">Що ховається у твоїй тіні?</span></h1>
+  <div class="two">
+    <section class="tile soft stack">
+      <p>Введи дані народження. Сторінка порахує натальну карту, назве архетип, який у ній озивається найгучніше, і покаже його Персону, Тінь, Аніму чи Анімуса й Самість.</p>
+      <form id="birth" novalidate>
+        <div class="pair">
+          <label for="day">Дата народження<input class="field" id="day" name="day" type="date" min="1900-01-01" required></label>
+          <label for="at">Місцевий час<input class="field" id="at" name="at" type="time"></label>
+        </div>
+        <label class="choice"><input id="notime" type="checkbox"> Не знаю часу</label>
+        <label for="place">Місто або село<input class="field" id="place" name="place" autocomplete="off" placeholder="Наприклад, Полтава" required></label>
+        <div id="options" role="radiogroup" aria-label="Місця з такою назвою" aria-live="polite"></div>
+        <p id="error" class="error" role="alert"></p>
+        <button class="go" id="go">Показати мій архетип</button>
+      </form>
+      <div id="samples" class="row"><span class="small">Нові тексти на вигаданих датах:</span>
+        <button type="button" class="pill" data-sample="innocent">Невинний</button>
+        <button type="button" class="pill" data-sample="caregiver">Опікун</button>
+        <button type="button" class="pill" data-sample="rebel">Бунтар</button></div>
+      <p class="small">Для дорослих, від 18 років. Астрологія тут є мовою для роздумів, а не науковим чи медичним висновком. Дані народження й відповіді не залишають твого браузера.</p>
+    </section>
+    <div class="tile soft dusk picture hero" aria-hidden="true">
+      <img src="tarot/images/sun.jpg" alt="" width="600" height="1036">
+      <img src="tarot/images/tower.jpg" alt="" width="600" height="1036">
+      <img src="tarot/images/empress.jpg" alt="" width="600" height="1036">
+    </div>
+  </div>
 </main>
 
-<main id="result" hidden>
-  <header class="spread">
-    <div class="wrap">
-      <div class="bar"><p id="whose"></p><button type="button" class="link" id="change">Змінити дані</button></div>
-      <h1 id="headline" tabindex="-1"></h1>
-      <div id="cards"></div>
-    </div>
-  </header>
-  <section class="wrap profile" id="profile" aria-label="Короткий профіль"></section>
-  <section class="ask">
-    <div class="wrap">
-      <h2>Питання для саморефлексії</h2>
-      <p id="lead"></p>
-      <div class="actions">
-        <button type="button" class="main" id="pdf">Скачати питання (PDF)</button>
-        <button type="button" class="second" id="save">Скачати мої відповіді</button>
-        <button type="button" class="second" id="copy" hidden>Скопіювати питання й відповіді</button>
-      </div>
-      <p id="note" role="status"></p>
-      <div id="tabs" role="tablist" aria-label="Сфери життя"></div>
-      <div id="questions" role="tabpanel" tabindex="-1"></div>
-    </div>
+<main id="result" class="page" hidden>
+  <div class="row bar"><span class="chip" id="whose"></span><button type="button" class="pill" id="change">Змінити дані</button></div>
+  <h1 id="headline" tabindex="-1"></h1>
+  <div id="warnings" class="stack"></div>
+  <div id="profile" class="stack"></div>
+  <div id="others" class="two"></div>
+  <section id="figures" class="stack" aria-label="Чотири фігури"></section>
+  <section id="chart" class="tile soft stack" aria-labelledby="chart-title">
+    <h2 id="chart-title">Що це підтверджує в натальній карті</h2>
+    <p>Опис архетипу спирається на Юнга й Пірсон, а карта є ще одним шаром. Ось що в ній указує саме сюди.</p>
+    <dl></dl>
   </section>
-  <footer>
-    <div class="wrap foot">
-      <aside id="help">
-        <h2>Якщо зараз дуже важко</h2>
-        <p>Питання почекають, а ти заслуговуєш на живу підтримку. «Людина в біді»: <a href="tel:0800210160">0 800 210 160</a>, цілодобово й безкоштовно в Україні. Якщо є загроза життю: <a href="tel:112">112</a> або <a href="tel:103">103</a>. В інших країнах: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.</p>
-      </aside>
-      <div>
-        <p>Карти: Таро Вейта–Сміт, 1909, малюнки Памели Колман Сміт, суспільне надбання.</p>
-        <p>Відповіді зберігаються лише в цьому браузері. Їх побачить кожен, хто користується ним на цьому пристрої.</p>
-        <button type="button" class="second" id="wipe">Стерти дані й відповіді</button>
-        <span id="sure" hidden>Скасувати це не можна. <button type="button" class="second" id="yes">Так, стерти</button> <button type="button" class="link" id="no">Залишити</button></span>
-      </div>
+  <section class="tile soft stack">
+    <h2>Питання для саморефлексії</h2>
+    <p id="lead"></p>
+    <div id="tabs" class="row" role="tablist" aria-label="Теми питань"></div>
+    <div id="questions" role="tabpanel" tabindex="-1"></div>
+    <div class="row">
+      <button type="button" class="go" id="pdf">Скачати питання (PDF)</button>
+      <button type="button" class="pill" id="save">Скачати мої відповіді</button>
+      <button type="button" class="pill" id="copy" hidden>Скопіювати питання й відповіді</button>
+    </div>
+    <p id="note" role="status"></p>
+  </section>
+  <footer class="two">
+    <aside id="help" class="tile soft peach stack">
+      <h2>Якщо зараз дуже важко</h2>
+      <p>Питання почекають, а ти заслуговуєш на живу підтримку. «Людина в біді»: <a href="tel:0800210160">0 800 210 160</a>, цілодобово й безкоштовно в Україні. Якщо є загроза життю: <a href="tel:112">112</a> або <a href="tel:103">103</a>. В інших країнах: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.</p>
+    </aside>
+    <div class="tile soft stack">
+      <p>Це гіпотеза для роздумів, а не висновок про тебе. Відповідності між архетипами, Таро й картою є припущенням цього проєкту.</p>
+      <p class="small">Відповіді зберігаються лише в цьому браузері. Їх побачить кожен, хто користується ним на цьому пристрої. Карти: Таро Вейта–Сміт, 1909, малюнки Памели Колман Сміт, суспільне надбання.</p>
+      <div class="row"><button type="button" class="pill" id="wipe">Стерти дані й відповіді</button>
+        <span id="sure" class="row" hidden>Скасувати це не можна. <button type="button" class="pill" id="yes">Так, стерти</button> <button type="button" class="pill" id="no">Залишити</button></span></div>
     </div>
   </footer>
 </main>

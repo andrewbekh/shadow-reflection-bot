@@ -1,0 +1,79 @@
+/* Спільний стиль сторінок. Шрифти (OFL), у <head>:
+   https://fonts.googleapis.com/css2?family=Handjet:wght@300..500&family=Onest:wght@400;500&display=swap
+   Манера: майже біле тло, дрібний спокійний гротеск, сірі напівпрозорі пігулки, плитки з дуже великим
+   заокругленням поруч із прямими, матове скло поверх градієнта, піксельний шрифт для цифр і підписів. */
+:root{
+  color-scheme:light;
+  --paper:#fafafa;--white:#fff;--ink:#000;--soft:#5c5c5c;--mist:rgb(0 0 0/.08);--mist-on:rgb(0 0 0/.16);--glass:rgb(30 26 34/.62);
+  --navy:#1f3c93;--mauve:#8a5f86;--ember:#c9591f;--peach:#f2b07c;--orange:#f0a262;--leaf:#baecb7;--leaf-ink:#2f5230;--alarm:#c4143a;
+  --sunset:linear-gradient(100deg,var(--navy),var(--mauve) 48%,var(--ember));
+  --gap:20px;--round:clamp(28px,6vw,60px);--ease:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif;letter-spacing:.01em;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+/* Великий заголовок: градієнт по літерах. h2: тихий, розміром майже як текст. */
+h1,.big{font-size:clamp(34px,6.6vw,84px);line-height:1.08;letter-spacing:.01em}
+.sunset{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.small{font-size:14px;color:var(--soft)}
+/* Піксельний підпис: дати, лічильники, номери, короткі слова. Не для речень і не для балів:
+   нуль у ньому з крапкою і схожий на 8. */
+.pixel{font:400 22px/1 Handjet,ui-monospace,monospace;letter-spacing:.04em}
+
+/* Сітка плиток */
+.page{padding:var(--gap);display:grid;gap:var(--gap);max-width:1440px;margin:auto}
+.two{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tile{position:relative;background:var(--white);padding:clamp(24px,5vw,64px);overflow:clip}
+.soft{border-radius:var(--round)}
+.arch{border-radius:clamp(60px,18vw,220px) clamp(60px,18vw,220px) var(--round) var(--round)}
+.peach{background:linear-gradient(#f3b487,#ee9d5c)}
+.dusk{background:linear-gradient(#4f6fae,#a58fa8 55%,#f0b48a)}
+/* Матове скло: темна картка поверх .dusk, .peach, .breathe або зображення */
+.glass{background:var(--glass);color:#fff;border-radius:clamp(28px,5vw,40px);padding:clamp(22px,4vw,40px);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.glass .small{color:#e4e0e6}
+
+/* Градієнт, що повільно «дихає» */
+.breathe{position:relative;display:grid;place-items:center;isolation:isolate;overflow:clip;background:#b9c8f4}
+.breathe::before{content:"";position:absolute;inset:12%;z-index:-1;border-radius:36%;background:radial-gradient(closest-side,#7fd67c,#a4e79b 55%,#c8f0a8 78%,#5fe3ea);filter:blur(14px);animation:breathe 9s var(--ease) infinite alternate}
+@keyframes breathe{from{transform:scale(.82)}to{transform:scale(1.12)}}
+
+/* Пігулки й кнопки */
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+.pill,.chip{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:100px;background:var(--mist);text-decoration:none}
+.pill{min-height:44px;padding:8px 18px;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s var(--ease)}
+.pill:hover,.pill[aria-selected=true],.pill[aria-pressed=true]{background:var(--mist-on)}
+.chip{padding:6px 14px;font-size:14px}
+.glass .pill,.glass .chip,.dark{background:rgb(0 0 0/.42);color:#fff}
+.glass .pill:hover{background:rgb(0 0 0/.6)}
+/* Головна кнопка: підпис і кружечок із плюсом */
+.go{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:58px;padding:8px 8px 8px 30px;border:0;border-radius:100px;background:#1b1a1d;color:#fff;font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
+.go::after{content:"";flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(#fff,#fff) center/12px 1px no-repeat,linear-gradient(#fff,#fff) center/1px 12px no-repeat,rgb(255 255 255/.18);transition:transform .5s var(--ease)}
+.go:hover::after{transform:rotate(90deg)}
+.go:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.glass :focus-visible{outline-color:#fff}
+
+/* Повідомлення з крапкою */
+.notice{display:flex;gap:12px;align-items:baseline;width:fit-content;max-width:100%;padding:12px 20px 12px 16px;border-radius:15px;background:var(--mist);font-size:15px}
+.notice::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#ff3f61}
+.notice.good{background:var(--leaf);color:var(--leaf-ink)}.notice.good::before{background:#fff}
+
+/* Поля */
+label,legend{font-size:15px;padding:0}
+.field{display:block;width:100%;min-height:52px;margin-top:8px;padding:12px 20px;border:1px solid transparent;border-radius:26px;background:#efefef;font-size:16px;transition:background .3s var(--ease)}
+.field:hover{background:#e8e8e8}
+.field:focus{background:#fff;border-color:#767676}
+textarea.field{border-radius:24px;line-height:1.5;resize:vertical}
+[aria-invalid=true]{border-color:var(--alarm)!important}
+.error{color:var(--alarm);font-size:15px}.error:empty{display:none}
+fieldset{border:0;margin:0;padding:0}
+.choice{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.choice input{appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:50%;background:#fff;border:1px solid #767676;transition:border-width .2s var(--ease)}
+.choice input[type=checkbox]{border-radius:7px}
+.choice input:checked{border:7px solid #000}
+
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
