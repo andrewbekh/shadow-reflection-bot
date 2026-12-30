@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Архетип: карта і тест</title>
-<meta name="claude:search" content="Сторінка для порівняння архетипу за натальною картою з результатом тесту на 12 архетипів. Людина вписує 12 балів і дані народження, бачить архетип за картою і копіює текст, щоб надіслати його. Світле спокійне оформлення з великим градієнтним заголовком, заокругленими плитками й кнопками-пігулками.">
+<meta name="claude:search" content="Сторінка для порівняння архетипу за натальною картою з результатом тесту на 12 архетипів. Людина додає скриншот результату або вписує 12 балів, вказує дані народження, бачить архетип за картою і копіює текст, щоб надіслати його. Світле спокійне оформлення з великим градієнтним заголовком, заокругленими плитками й кнопками-пігулками.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@300..500&family=Onest:wght@400;500&display=swap">
 <style>
 /*STYLE*/
@@ -19,6 +19,10 @@
 .score .field{margin:0;text-align:center;font-size:18px;padding:8px;appearance:textfield}
 .score .field::-webkit-inner-spin-button{display:none}
 .score small{display:block;font-size:14px;color:var(--soft)}.score .error{grid-column:1/-1;padding:4px 0 6px}
+.shot{display:grid;gap:14px;justify-items:start}
+.shot input{position:absolute;opacity:0;width:1px;height:1px}.shot input:focus-visible+label{outline:3px solid var(--navy);outline-offset:3px}
+.shot label{cursor:pointer}.shot canvas{width:100%;border-radius:14px}
+.stack>.pill{justify-self:start}
 #city-options{display:grid;gap:8px}#city-options .pill{width:100%;text-align:left}
 #result-box{max-width:760px;margin-inline:auto;display:grid;gap:18px}
 #result-text{display:grid;gap:14px}
@@ -37,14 +41,14 @@ footer{padding:28px 0 12px}
 <main class="page">
 <header class="hero">
 <h1 class="sunset">Чи збігається твій архетип із натальною картою?</h1>
-<p>Пройди тест, впиши бали й дані народження і порівняй два результати.</p>
+<p>Пройди тест, додай скриншот результату й дані народження і порівняй два результати.</p>
 <a class="go" href="https://psytests.org/typo/hero-run.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
 </header>
 
 <div class="two">
 <section class="tile soft mid"><ol class="steps">
 <li><span class="pixel">1</span><span>Пройди «Тест на 12 архетипов» на psytests.org. Він безкоштовний, без реєстрації, російською мовою. Наприкінці буде список із 12 архетипів і балів.</span></li>
-<li><span class="pixel">2</span><span>Повернися сюди, впиши бали й дані народження.</span></li>
+<li><span class="pixel">2</span><span>Зроби скриншот цього списку, повернися сюди, додай його і вкажи дані народження.</span></li>
 <li><span class="pixel">3</span><span>Подивися, який архетип виходить за картою, і надішли результат людині, яка дала тобі це посилання.</span></li>
 </ol></section>
 <div class="tile breathe soft bubble"><span class="chip pixel dark" id="filled"></span></div>
@@ -53,8 +57,11 @@ footer{padding:28px 0 12px}
 <form id="survey" class="two" novalidate>
 <section class="tile stack">
 <h2>Бали з тесту</h2>
-<p class="small">Порядок такий самий, як у результаті тесту. Кожне число від 6 до 30.</p>
-<a class="go" href="https://psytests.org/typo/hero-run.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
+<a class="pill" href="https://psytests.org/typo/hero-run.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
+<div class="shot" id="shot"><input id="picture" type="file" accept="image/*" aria-describedby="picture-status"><label class="go" for="picture">Додати скриншот результату</label>
+<p class="small" id="picture-status" role="status">Мають бути видні всі 12 смуг із числами. Картинка лишається у твоєму браузері.</p>
+<canvas id="preview" role="img" aria-label="Твій скриншот, щоб звірити числа" hidden></canvas></div>
+<p class="small">Або впиши бали вручну: порядок такий самий, як у результаті тесту, кожне число від 6 до 30.</p>
 <div id="scores"></div>
 </section>
 
@@ -88,12 +95,12 @@ footer{padding:28px 0 12px}
 <section class="tile stack"><h2>Твій тест</h2><ol class="bars" id="bars"></ol></section>
 <section class="tile soft stack">
 <h2>Надішли результат</h2>
-<p>Скопіюй текст і встав його в повідомлення людині, яка дала тобі посилання. Дати, часу й міста народження в ньому немає. Є бали за картою за двома варіантами правила: на сторінці показано перший, другий ми лише перевіряємо.</p>
+<p>Скопіюй текст і встав його в повідомлення людині, яка дала тобі посилання. Імені, дати, часу й міста народження в ньому немає. Є бали тесту, ключовий архетип за картою і те, наскільки карта схожа на тест, за двома варіантами правила: на сторінці показано перший, другий ми лише перевіряємо.</p>
 <label for="reply">Текст для надсилання
 <textarea class="field" id="reply" readonly></textarea></label>
 <button class="go" id="copy" type="button">Скопіювати</button>
 <p id="copied" role="status"></p>
-<p class="small">Навіщо це: ми порівнюємо архетип за картою з тестом приблизно в 10 людей. Надсилаючи текст, ти погоджуєшся, що ця людина порівняє його з іншими за допомогою ШІ-помічника Claude. Щоб видалити результат, просто напиши їй.</p>
+<p class="small">Навіщо це: ми порівнюємо архетип за картою з тестом приблизно в 10 людей. Надсилаючи текст, ти погоджуєшся, що ця людина порівняє його з іншими за допомогою ШІ-помічника Claude, без твого імені. Щоб видалити результат, напиши їй і додай цей самий текст: інакше його не впізнати серед інших.</p>
 </section></div>
 </div>
 <footer><p class="small">Дослід для самопізнання, а не психологічна чи медична оцінка. Для людей від 18 років. <a href="https://github.com/andrewbekh/shadow-reflection-bot">Відкритий код</a>, AGPL-3.0. Міста: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</p></footer>
@@ -101,6 +108,7 @@ footer{padding:28px 0 12px}
 <script src="astronomy.browser.min.js"></script>
 <script src="core.js"></script>
 <script src="cities.js"></script>
+<script src="reader.js"></script>
 <script>
 const Calc = (() => {
   const rule = /*RULE*/null, baseline = /*BASELINE*/null, second = /*RULE_V2*/null;
@@ -185,6 +193,40 @@ try {
 syncTime(); count();
 $("survey").addEventListener("input", () => { syncTime(); count(); $("result").hidden = true; save(); });
 
+// Скриншот читається тут, у браузері, і нікуди не надсилається.
+async function readPicture(file) {
+  const say = (text) => { $("picture-status").textContent = text; };
+  const manual = " Спробуй інший скриншот або впиши бали вручну.";
+  $("preview").hidden = true; say("Читаємо…");
+  let picture, read;
+  try {
+    picture = await createImageBitmap(file);
+    const zoom = Math.min(1, Math.sqrt(16e6 / (picture.width * picture.height)));
+    const canvas = document.createElement("canvas"), g = canvas.getContext("2d", {willReadFrequently: true});
+    canvas.width = Math.round(picture.width * zoom); canvas.height = Math.round(picture.height * zoom);
+    g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height); g.drawImage(picture, 0, 0, canvas.width, canvas.height);
+    read = Reader.readScores(g.getImageData(0, 0, canvas.width, canvas.height)); picture = canvas;
+  } catch (error) { console.error(error); say("Не вдалося відкрити цей файл." + manual); return; }
+  if (read.error) { say((read.error === "rows" ? "Не вдалося розібрати всі 12 рядків." : "Не бачимо на картинці смуг із балами.") + manual); return; }
+  let doubt = 0;
+  ORDER.forEach(([key], i) => {
+    const {score, sure} = read.scores[i];
+    $("s-" + key).value = score; show("s-" + key, sure ? "" : "Перевір це число."); if (!sure) doubt++;
+  });
+  const {x0, x1, y0, y1} = read.box, wide = x1 - x0, left = Math.max(0, x0 - wide * 0.5), top = Math.max(0, y0 - 8);
+  const right = Math.min(picture.width, x1 + wide * 0.2), low = Math.min(picture.height, y1 + 8), view = $("preview");
+  view.width = right - left; view.height = low - top;
+  view.getContext("2d").drawImage(picture, left, top, view.width, view.height, 0, 0, view.width, view.height);
+  view.hidden = false; $("result").hidden = true; count(); save();
+  say(doubt ? "Бали вписано, але не всі прочитались упевнено. Звір позначені числа з картинкою." : "Бали вписано. Звір їх із картинкою: будь-яке число можна виправити.");
+}
+$("picture").addEventListener("change", () => { const [file] = $("picture").files; $("picture").value = ""; if (file) readPicture(file); });
+const pictureIn = (data) => [...data?.files ?? []].find((f) => f.type.startsWith("image/"));
+document.addEventListener("paste", (e) => { const file = pictureIn(e.clipboardData); if (file) { e.preventDefault(); readPicture(file); } });
+document.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+document.addEventListener("drop", (e) => { if (!e.dataTransfer.files.length) return; e.preventDefault(); const file = pictureIn(e.dataTransfer); if (file) readPicture(file); });
+for (const [key] of ORDER) $("s-" + key).addEventListener("input", () => show("s-" + key, ""));
+
 async function search() {
   const text = $("city").value.trim(), mine = ++asked;
   if (text.length < 2) return;
@@ -231,6 +273,17 @@ function check() {
 const leaders = (s) => { const best = Math.max(...Object.values(s)); return Object.keys(s).filter((k) => best - s[k] < TIE); };
 const names = (keys) => keys.map((k) => T[k].name);
 
+/** Місця з усередненням нічиїх: 1 має найбільший бал. */
+const places = (s) => ORDER.map(([k]) => ORDER.reduce((n, [o]) => n + (s[o] - s[k] > TIE ? 1 : Math.abs(s[o] - s[k]) <= TIE ? 0.5 : 0), 0.5));
+/** Найвище місце в карті серед лідерів тесту. */
+const place = (chart, keys) => Math.min(...keys.map((k) => 1 + Object.values(chart).filter((v) => v - chart[k] > TIE).length));
+/** Рангова кореляція Спірмена; 0, коли всі бали тесту однакові. */
+function alike(chart, test) {
+  const p = places(chart), q = places(test), mean = 6.5;
+  const sum = (f) => p.reduce((n, _, i) => n + f(p[i] - mean, q[i] - mean), 0), spread = Math.sqrt(sum((x) => x * x) * sum((x, y) => y * y));
+  return spread ? sum((x, y) => x * y) / spread + 0 : 0;
+}
+
 function draw(a, {scores, keys, off}, second) {
   const ranked = Object.keys(scores).sort((x, y) => scores[y] - scores[x] || (keys.includes(y) - keys.includes(x)));
   const extra = ranked.slice(0, 3).filter((k) => !keys.includes(k));
@@ -245,13 +298,15 @@ function draw(a, {scores, keys, off}, second) {
     bar.style.width = (a.scores[k] / 30) * 100 + "%"; track.append(bar);
     li.append(el("span", T[k].name), track, el("b", a.scores[k])); return li;
   }));
-  const pairs = (o, f) => ORDER.map(([k]) => k + ":" + f(o[k])).join(",");
+  // Ряди балів карти й додаткові архетипи сюди не йдуть: з них можна було б підібрати дату народження.
+  const compare = ({scores: chart, keys: first, off: other}, n) => [`key${n}=${first.join(",")}`, `place${n}=${place(chart, leaders(a.scores))}`,
+    `rho${n}=${+alike(chart, a.scores).toFixed(1) || 0}`, `stable${n}=${!a.at ? "unknown" : other.length ? "no" : "yes"}`].join(";");
   $("reply").value = [
     "Мій результат: архетип за картою і тест",
-    "За картою: " + names(keys).join(" або ") + "; додаткові: " + names(extra).join(", "),
+    "За картою: " + names(keys).join(" або "),
     "За тестом: " + names(leaders(a.scores)).join(", "),
     "",
-    `[arch1;form=hero;try=${tries};time=${a.sure};rule=${Calc.rule};key=${keys.join(",")};extra=${extra.join(",")};off=${off.join(",")};chart=${pairs(scores, (n) => n.toFixed(2))};test=${pairs(a.scores, String)};rule2=${Calc.rule2};key2=${second.keys.join(",")};off2=${second.off.join(",")};chart2=${pairs(second.scores, (n) => n.toFixed(2))}]`].join("\n");
+    `[arch2;form=hero;try=${tries};time=${a.sure};test=${ORDER.map(([k]) => k + ":" + a.scores[k]).join(",")};rule=${Calc.rule};${compare({scores, keys, off}, "")};rule2=${Calc.rule2};${compare(second, "2")}]`].join("\n");
   $("copied").textContent = "";
 }
 

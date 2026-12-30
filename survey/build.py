@@ -38,6 +38,7 @@ def build(dist: Path = DIST) -> None:
     (dist / "index.html").write_text(page, "utf-8")
     for source in ("core.js", "cities.js", "vendor/astronomy.browser.min.js"):
         shutil.copy(ROOT / "site" / source, dist)
+    shutil.copy(ROOT / "survey" / "reader.js", dist)
     (dist / "cities.csv").write_text("\n".join(city_rows()) + "\n", "utf-8")
 
 
