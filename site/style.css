@@ -41,6 +41,8 @@ ul{margin:0;padding:18px 0 0;border-top:1px solid var(--mist-on);list-style:none
 .q{font-size:18px;line-height:1.4}.q .pixel{display:block;margin-bottom:6px;color:var(--soft)}
 .q .field{margin-top:12px;min-height:120px;field-sizing:content}
 #questions>button{justify-self:start}
+.columns{display:grid;gap:28px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+h4{font-weight:500;font-size:17px;margin:0 0 6px}.columns p{font-size:15px}.small a,.columns a{color:inherit}
 #help a{font-weight:500;white-space:nowrap}
 #crisis{padding:20px 26px;border-radius:26px;background:var(--leaf);color:var(--leaf-ink)}
 @media(max-width:520px){.other{grid-template-columns:minmax(0,1fr)}.other img{max-width:180px}.picture{min-height:340px}}

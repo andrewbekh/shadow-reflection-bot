@@ -13,7 +13,7 @@ import pytest
 from bot.archetypes import gap, load_rule, top_archetypes
 from bot.chart import NonexistentTime, birth_chart
 from bot.messages import SUPPORT
-from bot.profile import ready_profile, sphere_order
+from bot.profile import SPHERES, sphere_order
 
 ROOT = Path(__file__).parent.parent
 PLACES = [
@@ -68,7 +68,6 @@ def test_browser_matches_the_bot():
         same += (
             chart.houses == {p: h for p, h in site["houses"].items()}
             and [list(p.archetypes) for p in places] == site["places"]
-            and ready_profile(chart, places) == site["profile"]
             and sphere_order(chart) == [s["key"] for s in site["spheres"]]
         )
     # Планета просто на межі знака чи дому може дати інший текст, але це поодинокі випадки.
@@ -84,7 +83,10 @@ def test_skipped_hour():
 def test_figures_are_complete():
     """Кожен написаний архетип має чотири фігури й пояснення для всіх своїх показників."""
     data = json.loads((ROOT / "bot" / "data" / "figures.json").read_text("utf-8"))
+    assert data["archetypes"].keys() == load_rule()["archetypes"].keys()
     for name, own in data["archetypes"].items():
+        assert own["spheres"].keys() == SPHERES.keys()
+        assert all(len(set(questions)) == 5 for questions in own["spheres"].values()), name
         assert own["lead"] and len(own["points"]) == 5, name
         for figure in data["figures"]:
             assert own[figure]["text"] and len(own[figure]["questions"]) == 2, (name, figure)

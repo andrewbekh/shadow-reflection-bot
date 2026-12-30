@@ -201,35 +201,21 @@ function reasonPoints(reasons) {
   return [...sums.keys()].sort((a, b) => sums.get(b) - sums.get(a)).slice(0, 3);
 }
 
-function readyProfile(chart, places, { texts, shadowSigns }) {
-  const [key, ...others] = places, own = key.archetypes.map(a => texts[a]);
-  const voices = others.flatMap(p => p.archetypes).map(a => `${texts[a].name} ${texts[a].voice}`);
-  const { mars, lilith } = chart.positions;
-  return [
-    `Твоя карта натякає на ${own.length > 1 ? "архетипи" : "архетип"} «${own.map(a => a.name).join(" і ")}». ${own.map(a => a.light).join(" ")}`
-      + ` На це вказують ${reasonPoints(key.reasons).map(p => where(chart, p)).join(", ")}. Перевір, що з цього відгукується.`,
-    `Поруч чути ще ${voices.length === 2 ? "два голоси" : "кілька голосів"}. ${voices.join(". ")}.`
-      + " Подумай, коли вони допомагають ключовому архетипу, а коли сперечаються з ним.",
-    `${own.map(a => a.shadow).join(" ")} ${where(chart, "mars")} може підказувати, що ${shadowSigns.mars[signOf(mars)]}.`
-      + ` ${where(chart, "lilith")} додає можливе приховане бажання: ${shadowSigns.lilith[signOf(lilith)]}.`,
-  ];
-}
-
-/** Планети й точки в домах або знаках фігури: за шаблоном методики. */
+/** Точки карти для кожної фігури. ours: зв'язок із шаблону методики, в авторів-астрологів його не знайдено. */
 function figureFactors(chart, { figures, shadowSigns }) {
   const pos = chart.positions, phrases = figures.signs;
   const say = (point, phrase) => point in pos ? { point: where(chart, point), text: phrase } : null;
   const inHouses = (...houses) => PLANETS.filter(p => houses.includes(chart.houses[p])).map(p => POINTS[p]);
   const sign = p => pos[p] === undefined ? "" : signOf(pos[p]);
   const list = (title, planets) => planets.length ? { point: title, text: planets.join(", ") } : null;
+  const ours = row => row && { ...row, ours: true };
   return Object.fromEntries(Object.entries({
     persona: chart.hasTime ? [say("asc", phrases.asc[sign("asc")]), { point: where(chart, "mc"), text: "напрям, у якому тебе бачать на людях" }]
-      : [say("sun", phrases.sun_persona)],
-    shadow: [say("mars", shadowSigns.mars[sign("mars")]), say("lilith", "можливе приховане бажання: " + shadowSigns.lilith[sign("lilith")]),
-      chart.hasTime && list(`8 дім ${IN_SIGN[chart.cuspSigns[8]]}`, inHouses(8).length ? inHouses(8) : ["планет тут немає"])],
-    soul: [say("moon", phrases.moon[sign("moon")]), say("venus", phrases.venus[sign("venus")])],
-    self: [say("jupiter", phrases.jupiter[sign("jupiter")]), list("У домах 9–12", inHouses(9, 10, 11, 12)),
-      !chart.hasTime && say("neptune", "спільний для твого покоління"), !chart.hasTime && say("pluto", "спільний для твого покоління")],
+      : [ours(say("sun", phrases.sun_persona))],
+    shadow: [say("saturn", phrases.saturn[sign("saturn")]), ours(say("mars", shadowSigns.mars[sign("mars")])), ours(say("lilith", "можливе приховане бажання: " + shadowSigns.lilith[sign("lilith")])),
+      chart.hasTime && ours(list(`8 дім ${IN_SIGN[chart.cuspSigns[8]]}`, inHouses(8)))],
+    soul: [say("moon", phrases.moon[sign("moon")]), say("venus", phrases.venus[sign("venus")]), say("sun", phrases.sun[sign("sun")])],
+    self: [ours(say("jupiter", phrases.jupiter[sign("jupiter")])), ours(list("Планети в домах 9–12", inHouses(9, 10, 11, 12)))],
   }).map(([key, rows]) => [key, rows.filter(Boolean)]));
 }
 
@@ -243,18 +229,18 @@ function evidence(chart, place, name, { rule, figures }) {
   }));
 }
 
-function readySpheres(chart, places, { texts }) {
+function readySpheres(chart, places, { figures }) {
   const planet = ["pluto", "saturn"].find(p => SPHERE_HOUSES[chart.houses[p]]);
   const first = planet && SPHERE_HOUSES[chart.houses[planet]];
   const names = places.flatMap(p => p.archetypes);
   return {
     start: planet ? { sphere: SPHERES[first], planet: POINTS[planet] } : null,
     spheres: Object.keys(SPHERES).sort((a, b) => (b === first) - (a === first))
-      .map(key => ({ key, name: SPHERES[key], sets: names.map(a => texts[a].questions[key]) })),
+      .map(key => ({ key, name: SPHERES[key], sets: names.map(a => figures.archetypes[a].spheres[key]) })),
   };
 }
 
-const api = { moments, birthChart, rankArchetypes, topArchetypes, readyProfile, readySpheres, figureFactors, evidence, signOf };
+const api = { moments, birthChart, rankArchetypes, topArchetypes, readySpheres, figureFactors, evidence, signOf };
 root.Shadow = api;
 if (typeof module === "object") module.exports = api;
 })(globalThis);
