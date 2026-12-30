@@ -1,0 +1,47 @@
+[project]
+name = "shadow-reflection-bot"
+version = "0.1.0"
+description = "Telegram-бот для саморефлексії за натальною картою та архетипами"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+dependencies = [
+    "aiogram==3.34.0",
+    "anthropic==2.25.0",
+    "babel==2.19.0",
+    "cryptography==51.0.1",
+    "fpdf2==2.9.0",
+    "geonamescache==3.0.2",
+    "kerykeion==7.0.0",
+    "python-dotenv==1.2.5",
+    "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0", "ruff==0.17.8", "pypdf"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["bot"]
+
+[tool.setuptools.package-data]
+bot = ["data/*.json", "fonts/*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"bot/messages.py" = ["E501"]
+"tests/*" = ["E501"]

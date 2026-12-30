@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Питання до твоєї тіні</title>
+<meta name="claude:search" content="Сторінка для саморефлексії: людина вводить дату, час і місце народження й бачить ключовий архетип Юнга, два додаткові, карти Таро Вейта–Сміт, короткий профіль і тінь. Далі питання за чотирма сферами життя з полями для відповідей і скачуванням. Спокійний світлий вигляд із великим градієнтним заголовком і заокругленими плитками. Shadow work, 12 архетипів, натальна карта, коучингові питання.">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="start" class="page">
+  <h1><span class="sunset">Питання до твоєї тіні</span></h1>
+  <div class="two">
+    <section class="tile soft stack">
+      <p>Введи дані народження. Сторінка порахує натальну карту й покаже твій архетип: який він, що ховає і про що варто себе запитати.</p>
+      <form id="birth" novalidate>
+        <div class="pair">
+          <label for="day">Дата народження<input class="field" id="day" name="day" type="date" min="1900-01-01" required></label>
+          <label for="at">Місцевий час<input class="field" id="at" name="at" type="time"></label>
+        </div>
+        <label class="choice"><input id="notime" type="checkbox"> Не знаю часу</label>
+        <label for="place">Місто або село<input class="field" id="place" name="place" autocomplete="off" placeholder="Наприклад, Полтава" required></label>
+        <div id="options" role="radiogroup" aria-label="Місця з такою назвою" aria-live="polite"></div>
+        <p id="error" class="error" role="alert"></p>
+        <button class="go" id="go">Показати мій архетип</button>
+      </form>
+      <div id="samples" class="row"><span class="small">Усі архетипи на вигаданих датах:</span>
+</div>
+      <p class="small">Для дорослих, від 18 років. Астрологія тут є мовою для роздумів, а не науковим чи медичним висновком. Дані народження й відповіді не залишають твого браузера.</p>
+    </section>
+    <div class="tile soft dusk picture hero" aria-hidden="true">
+      <span class="lift"><img class="card" src="tarot/images/sun.jpg" alt="" width="600" height="1036"></span>
+      <span class="lift"><img class="card" src="tarot/images/tower.jpg" alt="" width="600" height="1036"></span>
+      <span class="lift"><img class="card" src="tarot/images/empress.jpg" alt="" width="600" height="1036"></span>
+    </div>
+  </div>
+</main>
+
+<main id="result" class="page" hidden>
+  <div class="row bar"><span class="chip" id="whose"></span><button type="button" class="pill" id="change">Змінити дані</button></div>
+  <h1 id="headline" tabindex="-1"></h1>
+  <div id="warnings" class="stack"></div>
+  <div id="profile" class="stack"></div>
+  <div id="others" class="two"></div>
+  <section id="figures" class="stack" aria-label="Чотири фігури"></section>
+  <section id="chart" class="tile soft stack" aria-labelledby="chart-title">
+    <h2 id="chart-title">Що про це каже натальна карта</h2>
+    <p>За цими ознаками сайт і обрав твій архетип. Це символи, а не докази.</p>
+    <dl></dl>
+  </section>
+  <section class="tile soft stack">
+    <h2>Питання для саморефлексії</h2>
+    <p id="lead"></p>
+    <p class="small">Обирай те, про що зараз під силу думати. Будь-яке питання можна пропустити. Якщо стає надто важко, зупинися й зроби щось, що заспокоює. <a href="#help">Де знайти підтримку</a></p>
+    <div id="tabs" class="row" role="tablist" aria-label="Теми питань"></div>
+    <div id="questions" role="tabpanel" tabindex="-1"></div>
+    <div class="row">
+      <button type="button" class="go" id="pdf">Скачати питання (PDF)</button>
+      <button type="button" class="pill" id="save">Скачати мої відповіді</button>
+      <button type="button" class="pill" id="copy" hidden>Скопіювати питання й відповіді</button>
+    </div>
+    <p id="note" role="status"></p>
+  </section>
+  <footer class="two">
+    <aside id="help" class="tile soft peach stack">
+      <h2>Якщо зараз дуже важко</h2>
+      <p>Питання почекають, а ти заслуговуєш на живу підтримку. «Людина в біді»: <a href="tel:0800210160">0 800 210 160</a>, цілодобово й безкоштовно в Україні. Якщо є загроза життю: <a href="tel:112">112</a> або <a href="tel:103">103</a>. В інших країнах: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.</p>
+    </aside>
+    <div class="tile soft stack">
+      <p>Це гіпотеза для роздумів, а не висновок про тебе. Відповідності між архетипами, Таро й картою є припущенням цього проєкту.</p>
+      <p class="small">Відповіді зберігаються лише в цьому браузері. Їх побачить кожен, хто користується ним на цьому пристрої. Карти: Таро Вейта–Сміт, 1909, малюнки Памели Колман Сміт, суспільне надбання.</p>
+      <div class="row"><button type="button" class="pill" id="wipe">Стерти дані й відповіді</button>
+        <span id="sure" class="row" hidden>Скасувати це не можна. <button type="button" class="pill" id="yes">Так, стерти</button> <button type="button" class="pill" id="no">Залишити</button></span></div>
+    </div>
+  </footer>
+</main>
+<section class="page" aria-labelledby="method-title">
+  <div class="tile soft stack" id="method">
+    <h2 id="method-title">Джерела й метод</h2>
+    <div class="columns">
+      <div><h4>Чотири фігури</h4><p>Персона, Тінь, Аніма, Анімус і Самість походять із праць Карла Густава Юнга. Він пов'язував Аніму з чоловіками, а Анімуса з жінками. Ми слідом за пізнішими авторами говоримо про внутрішню протилежність у кожній людині.</p></div>
+      <div><h4>Дванадцять архетипів</h4><p>Цю систему створила Керол Пірсон, спираючись зокрема на Юнга. Ми користувалися короткими викладами її книжок. Внутрішні голоси, а також описи Персони, Аніми, Анімуса й Самості для кожного архетипу написали ми.</p></div>
+      <div><h4>Питання</h4><p>Порядок узято з коучингової моделі GROW Джона Вітмора: ціль, реальність, варіанти, дія. Питати без тиску ми вчилися з компетенцій Міжнародної федерації коучингу (ICF). «Дзеркало» йде від юнгіанської роботи з проєкцією: що дратує або захоплює в інших, може щось сказати й про нас. Ці автори й організації не перевіряли й не схвалювали сайт.</p></div>
+      <div><h4>Натальна карта</h4><p>Зв'язок карти з архетипом символічний, дослідження його не підтверджують. Таблицю відповідностей ми взяли з відкритого джерела й доповнили самі. Асцендент із Персоною, Сатурн із Тінню, Місяць з Анімою і Сонце з Анімусом пов'язують принаймні двоє авторів-астрологів. Зірочкою * позначено наше власне тлумачення.</p></div>
+      <div><h4>Межі</h4><p>Якщо опис не про тебе, правда за тобою. А якщо відгукнувся, це ще не доказ: люди часто впізнають себе в загальних описах. Це не терапія, не діагноз і не заміна розмови з фахівцем.</p></div>
+      <div><h4>Почитати</h4><p><a href="https://iaap.org/wp-content/uploads/2021/05/Persona.pdf" target="_blank" rel="noopener noreferrer">Юнг про Персону (IAAP)</a>, <a href="https://frithluton.com/articles/shadow/" target="_blank" rel="noopener noreferrer">Тінь</a>, <a href="https://frithluton.com/articles/anima/" target="_blank" rel="noopener noreferrer">Аніма</a>, <a href="https://frithluton.com/articles/projection/" target="_blank" rel="noopener noreferrer">проєкція</a>, <a href="https://www.jungiananalysts.org.uk/the-self/" target="_blank" rel="noopener noreferrer">Самість</a>, <a href="https://carolspearson.com/about/the-pearson-12-archetype-system-human-development-and-evolution" target="_blank" rel="noopener noreferrer">система Керол Пірсон</a>, <a href="https://www.performanceconsultants.com/?p=75872" target="_blank" rel="noopener noreferrer">модель GROW</a>, <a href="https://coachingfederation.org/wp-content/uploads/2025/09/icf-cs-core-competencies-2025.pdf" target="_blank" rel="noopener noreferrer">компетенції ICF</a>, <a href="https://astrology-api.io/blog/how-to-calculate-jungian-archetype-from-birth-chart" target="_blank" rel="noopener noreferrer">таблиця карти й архетипів</a>, <a href="https://www.psychologytoday.com/ie/blog/unique-like-everybody-else/202206/the-final-word-on-astrology-and-personality" target="_blank" rel="noopener noreferrer">знаки й особистість: дослідження</a>.</p></div>
+    </div>
+  </div>
+</section>
+<noscript>Для роботи сайту потрібен JavaScript.</noscript>
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="core.js"></script>
+<script src="cities.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Лише те, чого немає у спільному shared.css. */
+@font-face{font-family:Onest;src:url(fonts/onest-cyrillic.woff2);font-weight:400 500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/onest-latin.woff2);font-weight:400 500;font-display:swap;unicode-range:U+0000-00FF,U+02BC,U+2000-206F,U+20AC}
+@font-face{font-family:Handjet;src:url(fonts/handjet-cyrillic.woff2);font-weight:300 500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Handjet;src:url(fonts/handjet-latin.woff2);font-weight:300 500;font-display:swap;unicode-range:U+0000-00FF,U+02BC,U+2000-206F,U+20AC}
+h1{padding:clamp(20px,5vw,72px) 0 clamp(12px,2vw,28px);outline:0}
+h1 span{padding-bottom:.12em;display:inline-block}
+.stack{display:grid;gap:18px;align-content:start}
+form{display:grid;gap:20px}form>button{justify-self:start}
+.pair{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.field:disabled{opacity:.45}
+#options:empty,#note:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{justify-content:space-between}
+
+.picture{display:grid;place-items:center;align-content:center;gap:28px;min-height:420px}
+/* Скани трохи нахилені й мають білі кутики: обрізаємо край карти. */
+.card{display:block;clip-path:inset(1.2% 2.6% 1.2% 2.6% round 4.5%/2.6%)}
+.picture .lift{display:block;width:min(300px,68%);filter:drop-shadow(0 24px 30px rgb(30 26 34/.35))}
+.picture .lift img{width:100%;height:auto}
+.hero{position:relative;overflow:clip}
+.hero .lift:nth-of-type(2){position:absolute;width:34%;right:-7%;bottom:-9%}
+.hero .lift:nth-of-type(3){position:absolute;width:30%;left:-6%;top:14%}
+
+.essence{gap:22px}.essence dl{gap:16px}.essence p:not(.small),.essence dd{font-size:clamp(17px,1.5vw,20px)}
+.other{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:clamp(18px,3vw,40px);align-items:center}
+.other img{display:block;width:100%;height:auto}
+
+.figures{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.figures article{display:grid;gap:18px;align-content:start}
+.figures .glass{height:100%}
+h3{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.shadow,.soul{padding:clamp(14px,2vw,28px)}
+.soul{place-items:stretch}
+.voice{font-size:clamp(19px,1.8vw,24px);line-height:1.35}
+dl{margin:0;display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--mist-on)}
+.glass dl,.glass ul{border-color:rgb(255 255 255/.25)}
+dt{font-weight:500;font-size:15px}dd{margin:0;font-size:15px;max-width:58ch}
+ul{margin:0;padding:18px 0 0;border-top:1px solid var(--mist-on);list-style:none;display:grid;gap:10px;font-weight:500}
+#chart dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 40px}
+
+#questions{display:grid;gap:30px;outline:0;margin-top:10px}
+.q{font-size:18px;line-height:1.4}.q .pixel{display:block;margin-bottom:6px;color:var(--soft)}
+.q .field{margin-top:12px;min-height:120px;field-sizing:content}
+#questions>button{justify-self:start}
+.columns{display:grid;gap:28px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+h4{font-weight:500;font-size:17px;margin:0 0 6px}.columns p{font-size:15px}.small a,.columns a{color:inherit}
+#help a{font-weight:500;white-space:nowrap}
+#crisis{padding:20px 26px;border-radius:26px;background:var(--leaf);color:var(--leaf-ink)}
+@media(max-width:520px){.other{grid-template-columns:minmax(0,1fr)}.other img{max-width:180px}.picture{min-height:340px}}
