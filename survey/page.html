@@ -93,7 +93,34 @@ textarea{font-size:14px;line-height:1.4;min-height:190px;resize:vertical}
 </div></section>
 </div>
 <footer class="band pale"><p class="small">Дослід для самопізнання, а не психологічна чи медична оцінка. Для людей від 18 років. <a href="https://github.com/andrewbekh/shadow-reflection-bot">Відкритий код</a>, AGPL-3.0. Міста: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</p></footer>
-<!--CALC-->
+<script src="astronomy.browser.min.js"></script>
+<script src="core.js"></script>
+<script src="cities.js"></script>
+<script>
+const Calc = (() => {
+  const rule = /*RULE*/null, baseline = /*BASELINE*/null;
+  let list;
+  const load = () => list ??= fetch("cities.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(makeCities).catch((error) => { list = null; throw error; });
+  load().catch(() => {});
+  return {
+    rule: baseline.rule,
+    cities: async (query) => (await load()).search(query),
+    /** Бали 12 архетипів; shift зсуває час на стільки хвилин. */
+    scores(day, at, {tz, lat, lng}, shift) {
+      let birth = {day, at, tz, lat, lng};
+      if (at) {
+        const [ms] = Shadow.moments(day, at, tz);
+        if (ms === undefined) throw Object.assign(new Error(), {name: "NonexistentTime"});
+        const utc = new Date(ms + shift * 6e4).toISOString();
+        birth = {day: utc.slice(0, 10), at: utc.slice(11, 16), tz: "UTC", lat, lng};
+      }
+      const places = Shadow.rankArchetypes(Shadow.birthChart(birth), {rule, baseline});
+      return Object.fromEntries(places.flatMap((p) => p.archetypes.map((a) => [a, p.score])));
+    },
+  };
+})();
+</script>
 <script>
 {
 const T = /*TEXTS*/null;
