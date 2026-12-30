@@ -24,6 +24,12 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
    нуль у ньому з крапкою і схожий на 8. */
 .pixel{font:400 22px/1 Handjet,ui-monospace,monospace;letter-spacing:.04em}
 
+/* Назва проєкту вгорі по центру:
+   <p class="brand"><b>Pelagenasium</b><span>Перші врата</span></p> */
+.brand{display:grid;justify-items:center;gap:4px;margin:0 auto;padding-top:12px;text-align:center}
+.brand b{font-weight:500;font-size:22px;line-height:1.1;letter-spacing:.02em}
+.brand span{font-size:15px;color:var(--soft)}
+
 /* Сітка плиток */
 .page{padding:var(--gap);display:grid;gap:var(--gap);max-width:1440px;margin:auto}
 .two{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
