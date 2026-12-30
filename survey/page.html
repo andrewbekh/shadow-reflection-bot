@@ -4,95 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Архетип: карта і тест</title>
-<meta name="claude:search" content="Сторінка для порівняння архетипу за натальною картою з результатом тесту на 12 архетипів. Людина вписує 12 балів і дані народження, бачить архетип за картою і копіює текст, щоб надіслати його. Жовто-червоне оформлення в дусі карт Таро.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Yeseva+One&display=swap">
+<meta name="claude:search" content="Сторінка для порівняння архетипу за натальною картою з результатом тесту на 12 архетипів. Людина вписує 12 балів і дані народження, бачить архетип за картою і копіює текст, щоб надіслати його. Світле спокійне оформлення з великим градієнтним заголовком, заокругленими плитками й кнопками-пігулками.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@300..500&family=Onest:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light;--sun:#f9c638;--ink:#3a1526;--red:#b92c1b;--pale:#fff8dd;--sky:#8ec5cf}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 14px;text-wrap:balance}
-h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}
-p{margin:0 0 14px;max-width:66ch}a{color:inherit}
-.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.band>*{max-width:760px;margin-inline:auto}
-.top{background:var(--sun)}.pale{background:var(--pale)}.sky{background:var(--sky)}
-button,input,textarea{font:inherit;color:inherit}
-.main,.second{display:inline-block;min-height:48px;padding:10px 22px;border-radius:6px;font-weight:600;text-decoration:none;cursor:pointer;border:2px solid var(--red);background:var(--red);color:#fff}
-.main:hover{background:#97200f}.main:disabled{opacity:.6;cursor:progress}
-.second{background:none;border-color:var(--ink);color:var(--ink)}
-:focus-visible{outline:3px solid #1f6f82;outline-offset:2px}
-label,legend{font-weight:600}
-input:not([type=radio]),textarea{display:block;width:100%;min-height:48px;margin:6px 0 16px;padding:10px 12px;border:2px solid var(--ink);border-radius:6px;background:#fff}
-fieldset{border:0;padding:0;margin:0 0 10px}
-.choice{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
-.choice input{width:20px;height:20px;flex:none;accent-color:var(--red)}
-.score{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:0 14px;align-items:center;padding:7px 0;border-top:1px solid #3a152633}
-.score input{margin:0;text-align:center}.score small{display:block;font-weight:400}
-.score .error{grid-column:1/-1}
-small,.small{font-size:14px;line-height:1.45}
-.error{color:#97200f;font-weight:600;margin:0 0 12px}.error:empty{display:none}
-[aria-invalid=true]{border-color:var(--red)!important;outline:2px solid var(--red)}
-#city-options button{display:block;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
-.bars{list-style:none;padding:0;margin:0}
-.bars li{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:12px;align-items:center;padding:4px 0}
-.bars i{display:block;height:14px;background:var(--red);border-radius:3px}.bars b{text-align:right}
-textarea{font-size:14px;line-height:1.4;min-height:190px;resize:vertical}
+/*STYLE*/
+.hero{display:grid;gap:36px;justify-items:center;text-align:center;padding:clamp(48px,10vw,130px) 0 clamp(36px,7vw,90px)}
+.hero h1{max-width:15em}.hero p{font-size:17px}
+.bubble{min-height:clamp(260px,34vw,420px)}
+.steps{display:grid;gap:20px;list-style:none;margin:0;padding:0;align-content:center}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline}
+.stack{display:grid;gap:22px;align-content:start}
+.stack>.go,.stack>form>.go{justify-self:start}
+.score{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:0 16px;align-items:center;padding:6px 0}
+.score .field{margin:0;text-align:center;font-size:18px;padding:8px;appearance:textfield}
+.score .field::-webkit-inner-spin-button{display:none}
+.score small{display:block;font-size:14px;color:var(--soft)}.score .error{grid-column:1/-1;padding:4px 0 6px}
+#city-options{display:grid;gap:8px}#city-options .pill{width:100%;text-align:left}
+#result-box{max-width:760px;margin-inline:auto;display:grid;gap:18px}
+#result-text{display:grid;gap:14px}
+.bars{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:6.5em minmax(0,1fr) 1.6em;gap:14px;align-items:center}
+.bars span+span{background:var(--mist);border-radius:9px}
+.bars i{display:block;height:18px;border-radius:9px;background:var(--orange)}
+.bars li:first-child i{background:var(--navy)}
+.bars b{text-align:right;font-weight:400}
+#result{width:100%}.mid{display:grid;align-content:center}
+textarea.field{min-height:190px;font-size:14px}
+footer{padding:28px 0 12px}
 </style>
 </head>
 <body>
-<header class="band top">
-<h1>Чи збігається твій архетип із натальною картою?</h1>
-<p>Пройди тест на 12 архетипів, впиши бали й дані народження. Після цього побачиш, який архетип виходить за картою, і зможеш надіслати результат людині, яка дала тобі це посилання.</p>
-<p>Дата, час і місто народження лишаються у твоєму браузері. Сторінка нікуди нічого не надсилає сама.</p>
-<a class="main" href="https://psytests.org/typo/heropm.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
-<p class="small" style="margin-top:12px">Тест на сайті psytests.org, безкоштовний, без реєстрації, російською мовою. Наприкінці буде список із 12 архетипів і балів. Повернися з ним сюди.</p>
+<main class="page">
+<header class="hero">
+<h1 class="sunset">Чи збігається твій архетип із натальною картою?</h1>
+<p>Пройди тест, впиши бали й дані народження і порівняй два результати.</p>
+<a class="go" href="https://psytests.org/typo/heropm.html" target="_blank" rel="noopener noreferrer">Пройти тест</a>
 </header>
 
-<form id="survey" novalidate>
-<section class="band"><div>
-<h2>Бали з тесту</h2>
-<p>Порядок такий самий, як у результаті тесту. Кожне число від 6 до 30.</p>
-<div id="scores"></div>
-</div></section>
+<div class="two">
+<section class="tile soft mid"><ol class="steps">
+<li><span class="pixel">1</span><span>Пройди тест на psytests.org. Він безкоштовний, без реєстрації, російською мовою. Наприкінці буде список із 12 архетипів і балів.</span></li>
+<li><span class="pixel">2</span><span>Повернися сюди, впиши бали й дані народження.</span></li>
+<li><span class="pixel">3</span><span>Подивися, який архетип виходить за картою, і надішли результат людині, яка дала тобі це посилання.</span></li>
+</ol></section>
+<div class="tile breathe soft bubble"><span class="chip pixel dark" id="filled"></span></div>
+</div>
 
-<section class="band pale"><div>
+<form id="survey" class="two" novalidate>
+<section class="tile stack">
+<h2>Бали з тесту</h2>
+<p class="small">Порядок такий самий, як у результаті тесту. Кожне число від 6 до 30.</p>
+<div id="scores"></div>
+</section>
+
+<section class="tile soft stack">
 <h2>Дані народження</h2>
-<label for="day">Дата народження</label>
-<input id="day" type="date" min="1900-01-01"><p class="error" id="day-error"></p>
-<fieldset id="certainty"><legend>Наскільки точно ти знаєш час?</legend>
+<p class="notice good">Дата, час і місто лишаються у твоєму браузері. Сторінка нікуди нічого не надсилає сама.</p>
+<div><label for="day">Дата народження</label>
+<input class="field" id="day" type="date" min="1900-01-01"><p class="error" id="day-error"></p></div>
+<div><fieldset id="certainty"><legend>Наскільки точно ти знаєш час?</legend>
 <label class="choice"><input type="radio" name="certainty" id="c-exact" value="exact"> Точно: з документа або від батьків</label>
 <label class="choice"><input type="radio" name="certainty" id="c-approx" value="approx"> Приблизно, з похибкою до години</label>
 <label class="choice"><input type="radio" name="certainty" id="c-unknown" value="unknown"> Не знаю часу</label>
-</fieldset><p class="error" id="certainty-error"></p>
-<div id="time-field"><label for="at">Час народження</label>
-<input id="at" type="time"><p class="error" id="at-error"></p>
-<p class="small">Місцевий час, як у документі. Літній час врахується сам.</p></div>
-<label for="city">Місто або село народження</label>
-<input id="city" type="text" autocomplete="off" maxlength="80">
-<p class="small" id="city-status" role="status">Напиши назву й обери місце зі списку.</p>
-<div id="city-options"></div><p class="error" id="city-error"></p>
-<button class="main" id="go" type="submit">Показати архетип за картою</button>
-<p class="error" id="form-error" role="alert" style="margin-top:14px"></p>
-</div></section>
+</fieldset><p class="error" id="certainty-error"></p></div>
+<div id="time-field"><label for="at">Час народження за місцевим годинником</label>
+<input class="field" id="at" type="time"><p class="error" id="at-error"></p></div>
+<div><label for="city">Місто або село народження</label>
+<input class="field" id="city" type="text" autocomplete="off" maxlength="80">
+<p class="small" id="city-status" role="status" style="margin-top:8px">Напиши назву й обери місце зі списку.</p>
+<div id="city-options"></div><p class="error" id="city-error"></p></div>
+<button class="go" id="go" type="submit">Показати архетип за картою</button>
+<p class="error" id="form-error" role="alert"></p>
+</section>
 </form>
 
-<div id="result" hidden>
-<section class="band top"><div>
+<div id="result" class="page" style="padding:0" hidden>
+<section class="tile dusk arch"><div class="glass" id="result-box">
 <h2 id="result-title" tabindex="-1"></h2>
 <div id="result-text"></div>
 </div></section>
-<section class="band"><div><h2>Твій тест</h2><ol class="bars" id="bars"></ol></div></section>
-<section class="band sky"><div>
+<div class="two">
+<section class="tile stack"><h2>Твій тест</h2><ol class="bars" id="bars"></ol></section>
+<section class="tile soft stack">
 <h2>Надішли результат</h2>
 <p>Скопіюй текст і встав його в повідомлення людині, яка дала тобі посилання. Дати, часу й міста народження в ньому немає.</p>
-<label for="reply">Текст для надсилання</label>
-<textarea id="reply" readonly></textarea>
-<button class="main" id="copy" type="button">Скопіювати</button>
-<p id="copied" role="status" style="margin-top:12px"></p>
+<label for="reply">Текст для надсилання
+<textarea class="field" id="reply" readonly></textarea></label>
+<button class="go" id="copy" type="button">Скопіювати</button>
+<p id="copied" role="status"></p>
 <p class="small">Навіщо це: ми порівнюємо архетип за картою з тестом приблизно в 10 людей. Надсилаючи текст, ти погоджуєшся, що ця людина порівняє його з іншими за допомогою ШІ-помічника Claude. Щоб видалити результат, просто напиши їй.</p>
-</div></section>
+</section></div>
 </div>
-<footer class="band pale"><p class="small">Дослід для самопізнання, а не психологічна чи медична оцінка. Для людей від 18 років. <a href="https://github.com/andrewbekh/shadow-reflection-bot">Відкритий код</a>, AGPL-3.0. Міста: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</p></footer>
+<footer><p class="small">Дослід для самопізнання, а не психологічна чи медична оцінка. Для людей від 18 років. <a href="https://github.com/andrewbekh/shadow-reflection-bot">Відкритий код</a>, AGPL-3.0. Міста: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</p></footer>
+</main>
 <script src="astronomy.browser.min.js"></script>
 <script src="core.js"></script>
 <script src="cities.js"></script>
@@ -131,13 +135,14 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 let city = null, asked = 0, timer, tries = 0, lastScores = "";
 
 for (const [key, label] of ORDER) {
-  const row = el("div", null, "score"), name = el("label", label), input = el("input"), err = el("p", "", "error");
+  const row = el("div", null, "score"), name = el("label", label), input = el("input", null, "field"), err = el("p", "", "error");
   name.htmlFor = input.id = "s-" + key; err.id = "s-" + key + "-error";
   if (T[key].name !== label) name.append(el("small", T[key].name));
   Object.assign(input, {type: "number", min: 6, max: 30, step: 1, inputMode: "numeric", autocomplete: "off"});
   row.append(name, input, err); $("scores").append(row);
 }
 const certainty = () => document.querySelector("[name=certainty]:checked")?.value;
+const count = () => { $("filled").textContent = ORDER.filter(([k]) => $("s-" + k).value).length + " / 12 балів"; };
 const syncTime = () => { $("time-field").hidden = certainty() === "unknown"; };
 
 // Чернетка живе лише в цій вкладці: щоб не зникла, поки людина проходить тест.
@@ -153,8 +158,8 @@ try {
     if (city) $("city-status").textContent = "Обрано: " + city.label;
   }
 } catch {}
-syncTime();
-$("survey").addEventListener("input", () => { syncTime(); $("result").hidden = true; save(); });
+syncTime(); count();
+$("survey").addEventListener("input", () => { syncTime(); count(); $("result").hidden = true; save(); });
 
 async function search() {
   const text = $("city").value.trim(), mine = ++asked;
@@ -166,7 +171,7 @@ async function search() {
   if (!found) { $("city-status").textContent = "Список міст не завантажився. Онови сторінку й спробуй ще раз."; return; }
   $("city-status").textContent = found.length ? "Обери своє місце зі списку:" : "Не знайшли. Перевір назву або впиши найближче більше місто.";
   $("city-options").replaceChildren(...found.map((c) => {
-    const b = el("button", c.label); b.type = "button";
+    const b = el("button", c.label, "pill"); b.type = "button";
     b.onclick = () => { city = c; $("city").value = c.label; $("city-status").textContent = "Обрано: " + c.label; $("city-options").replaceChildren(); show("city", ""); $("city").focus(); save(); };
     return b;
   }));

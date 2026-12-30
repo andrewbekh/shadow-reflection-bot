@@ -31,6 +31,9 @@ def build(dist: Path = DIST) -> None:
         mark = f"/*{name}*/null"
         assert page.count(mark) == 1, name
         page = page.replace(mark, script_json(value))
+    style = (ROOT / "shared" / "style.css").read_text("utf-8")
+    assert page.count("/*STYLE*/") == 1
+    page = page.replace("/*STYLE*/", style)
     (dist / "index.html").write_text(page, "utf-8")
     for source in ("core.js", "cities.js", "vendor/astronomy.browser.min.js"):
         shutil.copy(ROOT / "site" / source, dist)
